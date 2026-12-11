@@ -1,0 +1,17 @@
+# Build outputs
+build/
+*.obj
+*.exe
+*.pdb
+*.ilk
+
+# Visual Studio artifacts
+.vs/
+*.sln
+*.vcxproj*
+x64/
+Debug/
+Release/
+
+# Raw member submissions archive
+archive/

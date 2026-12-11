@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>توزيع مهام البرمجة (ملف لكل عضو) — المجموعة 12</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2f;
+      --surface-2: #18233f;
+      --surface-hover: #1f2d50;
+      --text: #eef2ff;
+      --text-muted: #a5b4d4;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fb;
+        --surface: #ffffff;
+        --surface-2: #eef2f9;
+        --surface-hover: #e2e8f5;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --accent: #0284c7;
+        --accent-2: #4f46e5;
+        --success: #059669;
+        --warning: #d97706;
+        --border: rgba(15, 23, 42, 0.14);
+        --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface);
+      padding: 0.15em 0.45em;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.16));
+      border-block-end: 1px solid var(--border);
+      padding-block: 2rem 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+    }
+
+    .rules-banner {
+      margin-block: 1.5rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--warning);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding-block: 1.75rem 3.5rem;
+    }
+
+    search {
+      display: block;
+      margin-block-end: 1.5rem;
+    }
+
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-bar input {
+      flex: 1 1 280px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .tasks-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    article.task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 0.75rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .member-name {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .file-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .badge.arrow {
+      color: var(--success);
+    }
+
+    .task-desc {
+      margin: 0 0 1rem;
+      color: var(--text);
+    }
+
+    .task-desc ul {
+      margin: 0.45rem 0 0;
+      padding-inline-start: 1.35rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    button.copy-btn {
+      background: var(--accent);
+      color: #061224;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    button.copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-status {
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding-block: 1.5rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-block-start: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>توزيع مهام البرمجة (ملف لكل عضو) — المجموعة 12</h1>
+      <p class="subtitle">
+        كل عضو يستلم ملف الـ <code>.h</code> الخاص به من مجلد <code>include/</code> ويقوم بإنشاء ملف الـ <code>.cpp</code> المقابل له في مجلد <code>src/</code>.
+      </p>
+      <div class="rules-banner">
+        <strong>قواعد مهمة للجميع:</strong>
+        (1) ممنوع تغيير أسماء الدوال أو البارامترات داخل ملفات الـ <code>.h</code>.
+        (2) ممنوع استخدام حاويات الـ STL (<code>vector</code>, <code>list</code>, <code>stack</code>, <code>queue</code>, <code>map</code>, <code>set</code>, <code>unordered_map</code>).
+        (3) تسليم ملف الـ <code>.cpp</code> بحد أقصى <strong>بعد بكرا 10/12 الساعة 10 مساءً</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <search>
+      <div class="search-bar">
+        <label for="task-filter"><strong>ابحث باسم العضو أو اسم الملف:</strong></label>
+        <input type="search" id="task-filter" placeholder="مثال: Ali أو AVLTree.h أو Queue...">
+      </div>
+    </search>
+
+    <section class="tasks-grid" aria-label="قائمة مهام الأعضاء الـ 11">
+
+      <!-- 1 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">1. أنت (القائد — Leader)</h2>
+          <div class="file-badges">
+            <span class="badge">Graph.h</span>
+            <span class="badge arrow">➔ src/Graph.cpp + src/main.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/Graph.cpp</code> لتنفيذ كلاس <code>Graph</code> باستخدام قائمة الجوار (Adjacency List) المكونة من مصفوفة <code>GraphVertex</code> وقوائم مرتبطة <code>AdjNode*</code>:
+          <ul>
+            <li>تنفيذ <code>Graph()</code> و <code>~Graph()</code> (تحرير كل عقد <code>AdjNode</code> بالـ <code>delete</code>).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>findVertexIndex(id, type)</code>.</li>
+            <li>تنفيذ <code>addVertex(id, type, label)</code> و <code>addEdge(...)</code> لربط الفيلم بالقاعة بجدول العرض.</li>
+            <li>تنفيذ <code>displayGraph()</code> و <code>displayConnectionsFor(id, type)</code>، ثم دمج جميع ملفات الأعضاء في <code>src/main.cpp</code>.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">2. Ali Ebrahim DS</h2>
+          <div class="file-badges">
+            <span class="badge">AVLTree.h + HashTable.h</span>
+            <span class="badge arrow">➔ src/AVLTree.cpp + src/HashTable.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملفين أساسيين للفهرسة والبحث السريع:
+          <ul>
+            <li><strong><code>src/AVLTree.cpp</code>:</strong> فهرسة الأفلام برقم الفيلم (<code>O(log n)</code>): تنفيذ <code>AVLTree()</code>، <code>~AVLTree()</code> مع <code>destroyTree(root)</code>، دوال <code>getHeight()</code> و <code>getBalance()</code>، الدورانات الأربعة عبر <code>rightRotate()</code> و <code>leftRotate()</code> (حالات LL, RR, LR, RL)، الإدخال <code>insertNode()</code>، البحث <code>searchNode()</code>، والعرض المرتب <code>inOrder()</code>.</li>
+            <li><strong><code>src/HashTable.cpp</code>:</strong> البحث السريع عن التذاكر باستخدام Separate Chaining (<code>TABLE_SIZE = 31</code>): تنفيذ <code>HashTable()</code>، <code>~HashTable()</code> (تحرير سلاسل <code>HashNode*</code> في كل bucket)، <code>hashFunction(ticketId)</code>، <code>insertTicket()</code>، <code>searchTicket()</code>، <code>removeTicket()</code>، و <code>displayAllTickets()</code>.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">3. Ziad Shouq DS</h2>
+          <div class="file-badges">
+            <span class="badge">SinglyLinkedList.h</span>
+            <span class="badge arrow">➔ src/SinglyLinkedList.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/SinglyLinkedList.cpp</code> لإدارة سجلات الأفلام في قائمة مرتبطة أحادية:
+          <ul>
+            <li>تنفيذ <code>SinglyLinkedList()</code> و <code>~SinglyLinkedList()</code> (حذف جميع عقد <code>SLLNode*</code> لمنع تسرب الذاكرة).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>size()</code>.</li>
+            <li>تنفيذ <code>insertMovie(movie)</code>، <code>deleteMovieById(movieId)</code>، <code>searchById(movieId)</code>، و <code>searchByTitle(title)</code>.</li>
+            <li>تنفيذ <code>displayAll()</code> (مع رسالة واضحة إذا كانت القائمة فارغة) و <code>toArray(outArray, maxSize)</code> لنسخ الأفلام لمصفوفة للفرز والبحث.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">4. Ziad Hosny</h2>
+          <div class="file-badges">
+            <span class="badge">DoublyLinkedList.h</span>
+            <span class="badge arrow">➔ src/DoublyLinkedList.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/DoublyLinkedList.cpp</code> لإدارة جداول مواعيد الأفلام في قائمة مرتبطة مزدوجة:
+          <ul>
+            <li>تنفيذ <code>DoublyLinkedList()</code> و <code>~DoublyLinkedList()</code> (حذف جميع عقد <code>DLLNode*</code>).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>size()</code>.</li>
+            <li>تنفيذ <code>insertSchedule(schedule)</code> (تحديث مؤشري <code>next</code> و <code>prev</code> و <code>head</code>/<code>tail</code>) و <code>deleteScheduleById(scheduleId)</code> و <code>searchById(scheduleId)</code>.</li>
+            <li>تنفيذ العرض للأمام <code>displayForward()</code> (من <code>head</code> إلى <code>tail</code>) والعرض للخلف <code>displayBackward()</code> (من <code>tail</code> إلى <code>head</code>).</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">5. Abdullah Mousa</h2>
+          <div class="file-badges">
+            <span class="badge">Stack.h</span>
+            <span class="badge arrow">➔ src/Stack.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/Stack.cpp</code> لتنفيذ المكدس <code>BookingStack</code> (مبدأ LIFO) لتسجيل أحدث الحجوزات والتراجع (Undo):
+          <ul>
+            <li>تنفيذ <code>BookingStack()</code> و <code>~BookingStack()</code> (حذف جميع عقد <code>StackNode*</code>).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>size()</code>.</li>
+            <li>تنفيذ <code>push(action)</code> و <code>pop(outAction)</code> (ترجع <code>false</code> إذا كان فارغاً) و <code>peek(outAction)</code>.</li>
+            <li>تنفيذ <code>displayHistory()</code> لطباعة سجل الحجوزات من الأحدث للأقدم.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">6. Mohamed Al-Halisi</h2>
+          <div class="file-badges">
+            <span class="badge">Queue.h</span>
+            <span class="badge arrow">➔ src/Queue.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/Queue.cpp</code> لتنفيذ الطابور <code>WaitlistQueue</code> (مبدأ FIFO) لقائمة انتظار العروض الممتلئة:
+          <ul>
+            <li>تنفيذ <code>WaitlistQueue()</code> و <code>~WaitlistQueue()</code> (تحرير كل عقد <code>QueueNode*</code>).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>size()</code>.</li>
+            <li>تنفيذ <code>enqueue(entry)</code> (تحديث <code>frontNode</code> و <code>rearNode</code>) و <code>dequeue(outEntry)</code> (ترجع <code>false</code> إذا كان فارغاً).</li>
+            <li>تنفيذ <code>peekFront(outEntry)</code> و <code>display()</code> لعرض المنتظرين بالترتيب.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">7. Ahmed Sameh</h2>
+          <div class="file-badges">
+            <span class="badge">InputUtils.h</span>
+            <span class="badge arrow">➔ src/InputUtils.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/InputUtils.cpp</code> لحماية البرنامج من المدخلات الخاطئة (القاعدة 5):
+          <ul>
+            <li>تنفيذ <code>readInt(prompt, minVal, maxVal)</code> بحيث لو أدخل المستخدم حروفاً أو رقماً خارج النطاق لا ينهار البرنامج (استخدام <code>std::cin.clear()</code> و <code>std::cin.ignore()</code>).</li>
+            <li>تنفيذ <code>readDouble(prompt, minVal, maxVal)</code> بنفس الأسلوب.</li>
+            <li>تنفيذ <code>readNonEmptyString(prompt)</code> باستخدام <code>std::getline</code> مع منع النصوص الفارغة.</li>
+            <li>تنفيذ <code>pauseScreen()</code> للانتظار حتى يضغط المستخدم Enter.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">8. Abdullah</h2>
+          <div class="file-badges">
+            <span class="badge">SearchSort.h</span>
+            <span class="badge arrow">➔ src/SearchSort.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/SearchSort.cpp</code> لتنفيذ خوارزميات البحث والفرز يدوياً (بدون <code>std::sort</code> أو <code>std::find</code>):
+          <ul>
+            <li>تنفيذ <code>linearSearchByTitle(movies, count, title)</code> بالمرور على المصفوفة وإرجاع الفهرس أو <code>-1</code>.</li>
+            <li>تنفيذ <code>sortMoviesById(movies, count)</code> لفرز الأفلام تصاعدياً حسب <code>Movie::id</code> باستخدام إحدى خوارزميات الفرز (Bubble أو Selection أو Insertion Sort).</li>
+            <li>تنفيذ <code>binarySearchById(movies, count, targetId)</code> على المصفوفة المرتبة وإرجاع الفهرس أو <code>-1</code>.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">9. Saif Ebrahim</h2>
+          <div class="file-badges">
+            <span class="badge">Entities.h</span>
+            <span class="badge arrow">➔ src/Entities.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/Entities.cpp</code> لتنفيذ دوال مصفوفة المقاعد ثنائية الأبعاد (2D Array) داخل <code>struct Hall</code>:
+          <ul>
+            <li>تنفيذ <code>Hall::displaySeats()</code> لطباعة الصفوف والأعمدة (مثلاً <code>[O]</code> للمتاح <code>0</code> و <code>[X]</code> للمحجوز <code>1</code>).</li>
+            <li>تنفيذ <code>Hall::bookSeat(r, c)</code> مع التحقق من الحدود وأن المقعد متاح قبل حجزه.</li>
+            <li>تنفيذ <code>Hall::cancelSeat(r, c)</code> لإرجاع المقعد متاحاً (<code>0</code>).</li>
+            <li>تنفيذ <code>Hall::hasAvailableSeat()</code> لفحص وجود مقعد واحد متاح على الأقل.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">10. Amr</h2>
+          <div class="file-badges">
+            <span class="badge">SampleData.h</span>
+            <span class="badge arrow">➔ src/SampleData.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/SampleData.cpp</code> لتنفيذ <code>SampleData::loadAllSampleData(...)</code> (القاعدة 7: 20+ سجل تجريبي):
+          <ul>
+            <li>إضافة <strong>20 فيلم</strong> على الأقل إلى <code>movieList</code> و <code>movieIndex</code>.</li>
+            <li>تسجيل القاعات الأربع في <code>cinemaGraph</code> وإضافة 10+ جداول عروض في <code>scheduleList</code> و <code>repeatingSchedules</code>.</li>
+            <li>ربط الأفلام بالقاعات والجداول داخل <code>cinemaGraph</code> عبر <code>addEdge(...)</code>.</li>
+            <li>حجز بعض التذاكر التجريبية في <code>ticketTable</code> وتحديث مقاعدها في <code>halls</code>.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="task-card">
+        <div class="card-top">
+          <h2 class="member-name">11. العضو الحادي عشر - ابو بكر</h2>
+          <div class="file-badges">
+            <span class="badge">CircularLinkedList.h</span>
+            <span class="badge arrow">➔ src/CircularLinkedList.cpp</span>
+          </div>
+        </div>
+        <div class="task-desc">
+          إنشاء ملف <code>src/CircularLinkedList.cpp</code> لإدارة جداول العروض المتكررة في قائمة مرتبطة دائرية:
+          <ul>
+            <li>تنفيذ <code>CircularLinkedList()</code> و <code>~CircularLinkedList()</code> (مهم جداً: فك الدائرة بجعل <code>tail->next = nullptr</code> قبل حذف العقد لتجنب التكرار اللانهائي).</li>
+            <li>تنفيذ <code>isEmpty()</code> و <code>size()</code>.</li>
+            <li>تنفيذ <code>insertSchedule(schedule)</code> (مع الحفاظ على <code>tail->next == head</code>) و <code>deleteScheduleById(scheduleId)</code>.</li>
+            <li>تنفيذ <code>displayCycle(rounds)</code> للمرور على الجدول بعدد الدورات المطلوب.</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="copy-btn">نسخ المهمة للواتساب</button>
+          <span class="copy-status" aria-live="polite"></span>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      المجموعة 12 — نظام حجز تذاكر السينما والفعاليات (C++) | جامعة الأزهر
+    </div>
+  </footer>
+
+  <script>
+    const filterInput = document.getElementById("task-filter");
+    const cards = document.querySelectorAll(".task-card");
+
+    filterInput.addEventListener("input", () => {
+      const q = filterInput.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? "" : "none";
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const card = btn.closest(".task-card");
+        const name = card.querySelector(".member-name").textContent.trim();
+        const badges = Array.from(card.querySelectorAll(".badge")).map(b => b.textContent.trim()).join(" ");
+        const desc = card.querySelector(".task-desc").innerText.trim();
+        const msg = `مهمتك في مشروع المجموعة 12:\n${name}\nالملف: ${badges}\n\nالتفاصيل:\n${desc}\n\nتنبيه: ممنوع تغيير الـ (.h) وممنوع استخدام STL.`;
+        const status = card.querySelector(".copy-status");
+        try {
+          await navigator.clipboard.writeText(msg);
+          status.textContent = "تم النسخ للواتساب ✓";
+          setTimeout(() => { status.textContent = ""; }, 2500);
+        } catch {
+          status.textContent = "تعذر النسخ التلقائي";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
