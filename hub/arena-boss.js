@@ -3,74 +3,83 @@
 
   // =========================================================================
   // Group 12 — Cinema DS Quest: World 3 (Decision Arena) & World 4 (Boss Fight)
-  // Pure Vanilla JS, Zero External CDNs, Bilingual (AR default RTL / EN LTR)
+  // Bright Light-Theme Tactile Game UI | Pure Vanilla JS | Bilingual AR / EN
   // =========================================================================
 
   var STYLE_ID = 'arena-boss-scoped-styles';
 
   function injectStyles() {
-    if (document.getElementById(STYLE_ID)) return;
+    var existing = document.getElementById(STYLE_ID);
+    if (existing) existing.parentNode.removeChild(existing);
     var style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = [
       '.ab-wrap { display: grid; gap: 18px; }',
-      '.ab-card { background: var(--card, #121a2f); border: 1px solid var(--border, rgba(148,163,184,0.22)); border-radius: 14px; padding: 20px; color: var(--text, #eef2ff); }',
-      '.ab-subcard { background: var(--card-2, #0c1324); border: 1px solid var(--border, rgba(148,163,184,0.22)); border-radius: 12px; padding: 16px; }',
+      '.ab-card { background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 18px; padding: 22px; color: #0F172A; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }',
+      '.ab-subcard { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 16px; color: #0F172A; }',
       '.ab-header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }',
-      '.ab-title { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--text, #eef4ff); display: flex; align-items: center; gap: 8px; }',
-      '.ab-muted { color: var(--muted, #9fb0d3); font-size: 0.92rem; margin: 4px 0 0; line-height: 1.55; }',
-      '.ab-stats-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }',
-      '.ab-stat-pill { background: var(--card-2, #0c1324); border: 1px solid var(--border, rgba(148,163,184,0.25)); border-radius: 999px; padding: 6px 13px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }',
-      '.ab-stat-pill.accent { border-color: var(--cyan, #38bdf8); color: var(--cyan, #38bdf8); }',
-      '.ab-stat-pill.gold { border-color: var(--gold, #fbbf24); color: var(--gold, #fbbf24); }',
-      '.ab-stat-pill.success { border-color: var(--emerald, #34d399); color: var(--emerald, #34d399); }',
-      '.ab-stat-pill.danger { border-color: var(--rose, #fb7185); color: var(--rose, #fb7185); }',
-      '.ab-progress-track { width: 100%; height: 10px; background: rgba(148,163,184,0.16); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }',
-      '.ab-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan, #38bdf8), var(--emerald, #34d399)); border-radius: 999px; transition: width 0.35s ease; }',
-      '.ab-hp-track { width: 100%; height: 16px; background: rgba(248,113,113,0.16); border: 1px solid rgba(248,113,113,0.4); border-radius: 999px; overflow: hidden; position: relative; }',
-      '.ab-hp-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); border-radius: 999px; transition: width 0.4s ease; }',
-      '.ab-dot-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }',
-      '.ab-dot-btn { min-width: 34px; height: 32px; padding: 0 9px; border-radius: 8px; border: 1px solid var(--border, rgba(148,163,184,0.25)); background: var(--card-2, #0c1324); color: var(--text, #eef4ff); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.15s ease; }',
-      '.ab-dot-btn:hover { border-color: var(--cyan, #38bdf8); }',
-      '.ab-dot-btn.active { background: var(--cyan, #38bdf8); color: #061224; border-color: var(--cyan, #38bdf8); }',
-      '.ab-dot-btn.solved { background: rgba(52,211,153,0.18); border-color: var(--emerald, #34d399); color: var(--emerald, #34d399); }',
-      '.ab-dot-btn.wrong { background: rgba(248,113,113,0.18); border-color: var(--rose, #fb7185); color: var(--rose, #fb7185); }',
-      '.ab-scenario-box { background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(168,85,247,0.07)); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 18px; margin-bottom: 16px; }',
-      '.ab-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: rgba(56,189,248,0.16); color: var(--cyan, #38bdf8); border: 1px solid rgba(56,189,248,0.35); }',
-      '.ab-choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }',
-      '.ab-choice-btn { text-align: start; padding: 15px 16px; border-radius: 12px; border: 2px solid var(--border, rgba(148,163,184,0.25)); background: var(--card-2, #0c1324); color: var(--text, #eef4ff); cursor: pointer; transition: all 0.18s ease; display: flex; flex-direction: column; gap: 6px; font-family: inherit; }',
-      '.ab-choice-btn:hover:not(:disabled) { border-color: var(--cyan, #38bdf8); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }',
-      '.ab-choice-btn:disabled { cursor: default; opacity: 0.92; }',
-      '.ab-choice-btn.correct { border-color: var(--emerald, #34d399); background: rgba(52,211,153,0.13); }',
-      '.ab-choice-btn.incorrect { border-color: var(--rose, #fb7185); background: rgba(248,113,113,0.13); }',
-      '.ab-choice-title { font-weight: 800; font-size: 1.02rem; }',
-      '.ab-choice-sub { font-size: 0.85rem; color: var(--muted, #9fb0d3); }',
-      '.ab-feedback { border-radius: 12px; padding: 15px 16px; margin-bottom: 14px; border: 1px solid; line-height: 1.6; }',
-      '.ab-feedback.ok { background: rgba(52,211,153,0.10); border-color: rgba(52,211,153,0.45); }',
-      '.ab-feedback.bad { background: rgba(248,113,113,0.10); border-color: rgba(248,113,113,0.45); }',
+      '.ab-title { margin: 0; font-size: 1.38rem; font-weight: 800; color: #0F172A; display: flex; align-items: center; gap: 8px; }',
+      '.ab-muted { color: #475569; font-size: 0.94rem; margin: 4px 0 0; line-height: 1.6; }',
+      '.ab-stats-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }',
+      '.ab-stat-pill { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 999px; padding: 6px 13px; font-size: 0.85rem; font-weight: 800; color: #0F172A; display: inline-flex; align-items: center; gap: 6px; }',
+      '.ab-stat-pill.accent { background: #F0F9FF; border-color: #7DD3FC; color: #0369A1; }',
+      '.ab-stat-pill.gold { background: #FFFBEB; border-color: #FCD34D; color: #B45309; }',
+      '.ab-stat-pill.success { background: #ECFDF5; border-color: #6EE7B7; color: #15803D; }',
+      '.ab-stat-pill.danger { background: #FFF1F2; border-color: #FDA4AF; color: #BE185D; }',
+      '.ab-progress-track { width: 100%; height: 12px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }',
+      '.ab-progress-fill { height: 100%; background: linear-gradient(90deg, #0EA5E9, #22C55E); border-radius: 999px; transition: width 0.35s ease; }',
+      '.ab-hp-track { width: 100%; height: 18px; background: #FEE2E2; border: 2px solid #FCA5A5; border-radius: 999px; overflow: hidden; position: relative; }',
+      '.ab-hp-fill { height: 100%; background: linear-gradient(90deg, #EF4444, #F97316); border-radius: 999px; transition: width 0.4s ease; }',
+      '.ab-dot-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }',
+      '.ab-dot-btn { min-width: 36px; height: 34px; padding: 0 10px; border-radius: 10px; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; background: #FFFFFF; color: #0F172A; font-weight: 800; font-size: 0.84rem; cursor: pointer; font-family: inherit; transition: all 0.12s ease; }',
+      '.ab-dot-btn:hover { border-color: #0EA5E9; background: #F0F9FF; }',
+      '.ab-dot-btn:active { transform: translateY(2px); border-bottom-width: 2px; }',
+      '.ab-dot-btn.active { background: #0EA5E9; color: #FFFFFF; border-color: #0284C7; border-bottom-color: #0369A1; }',
+      '.ab-dot-btn.solved { background: #ECFDF5; border-color: #22C55E; border-bottom-color: #15803D; color: #15803D; }',
+      '.ab-dot-btn.wrong { background: #FFF1F2; border-color: #FB7185; border-bottom-color: #E11D48; color: #BE123C; }',
+      '.ab-scenario-box { background: linear-gradient(135deg, #F0F9FF, #F5F3FF); border: 2px solid #BAE6FD; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; color: #0F172A; }',
+      '.ab-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC; }',
+      '.ab-badge.violet { background: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }',
+      '.ab-choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }',
+      '.ab-choice-btn { text-align: start; padding: 16px 18px; border-radius: 16px; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; background: #FFFFFF; color: #0F172A; cursor: pointer; transition: all 0.14s ease; display: flex; flex-direction: column; gap: 6px; font-family: inherit; }',
+      '.ab-choice-btn:hover:not(:disabled) { border-color: #0EA5E9; border-bottom-color: #0284C7; background: #F0F9FF; transform: translateY(-2px); }',
+      '.ab-choice-btn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 1px; }',
+      '.ab-choice-btn:disabled { cursor: default; }',
+      '.ab-choice-btn.correct { border-color: #22C55E; border-bottom-color: #15803D; background: #ECFDF5; color: #064E3B; }',
+      '.ab-choice-btn.incorrect { border-color: #F43F5E; border-bottom-color: #BE123C; background: #FFF1F2; color: #881337; }',
+      '.ab-choice-title { font-weight: 800; font-size: 1.03rem; color: inherit; }',
+      '.ab-choice-sub { font-size: 0.87rem; color: #475569; line-height: 1.5; }',
+      '.ab-feedback { border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; border: 2px solid; line-height: 1.65; color: #0F172A; }',
+      '.ab-feedback.ok { background: #ECFDF5; border-color: #34D399; }',
+      '.ab-feedback.bad { background: #FFF1F2; border-color: #FDA4AF; }',
       '.ab-btn-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }',
-      '.ab-btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border, rgba(148,163,184,0.28)); background: var(--card-2, #0c1324); color: var(--text, #eef4ff); font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }',
-      '.ab-btn:hover:not(:disabled) { border-color: var(--cyan, #38bdf8); color: var(--cyan, #38bdf8); }',
-      '.ab-btn.primary { background: var(--cyan, #38bdf8); color: #061224; border-color: var(--cyan, #38bdf8); }',
-      '.ab-btn.primary:hover:not(:disabled) { filter: brightness(1.08); color: #061224; }',
-      '.ab-btn.success-btn { background: #10b981; color: #041d15; border-color: #10b981; }',
-      '.ab-btn.success-btn:hover:not(:disabled) { filter: brightness(1.08); color: #041d15; }',
+      '.ab-btn { padding: 10px 18px; border-radius: 14px; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; background: #FFFFFF; color: #0F172A; font-weight: 800; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: all 0.12s ease; }',
+      '.ab-btn:hover:not(:disabled) { border-color: #0EA5E9; color: #0284C7; background: #F0F9FF; }',
+      '.ab-btn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 1px; }',
+      '.ab-btn.primary { background: #0EA5E9; color: #FFFFFF; border-color: #0284C7; border-bottom-color: #0369A1; }',
+      '.ab-btn.primary:hover:not(:disabled) { background: #0284C7; color: #FFFFFF; }',
+      '.ab-btn.success-btn { background: #22C55E; color: #FFFFFF; border-color: #16A34A; border-bottom-color: #15803D; }',
+      '.ab-btn.success-btn:hover:not(:disabled) { background: #16A34A; color: #FFFFFF; }',
       '.ab-btn:disabled { opacity: 0.45; cursor: not-allowed; }',
       '.ab-tabs { display: flex; flex-wrap: wrap; gap: 8px; }',
-      '.ab-tab { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border, rgba(148,163,184,0.25)); background: var(--card-2, #0c1324); color: var(--text, #eef4ff); font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit; }',
-      '.ab-tab.active { background: var(--cyan, #38bdf8); color: #061224; border-color: var(--cyan, #38bdf8); }',
-      '.ab-member-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }',
-      '.ab-chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border, rgba(148,163,184,0.25)); background: var(--card-2, #0c1324); color: var(--muted, #cbd5e1); font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit; }',
-      '.ab-chip:hover { border-color: var(--cyan, #38bdf8); color: var(--text, #eef4ff); }',
-      '.ab-chip.active { background: rgba(56,189,248,0.2); border-color: var(--cyan, #38bdf8); color: var(--cyan, #38bdf8); }',
-      '.ab-boss-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; background: linear-gradient(135deg, rgba(239,68,68,0.10), rgba(249,115,22,0.08)); border: 1px solid rgba(248,113,113,0.35); border-radius: 12px; padding: 16px; margin-bottom: 16px; }',
-      '.ab-boss-avatar { width: 58px; height: 58px; border-radius: 14px; background: rgba(239,68,68,0.18); border: 1px solid rgba(248,113,113,0.45); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }',
+      '.ab-tab { padding: 9px 16px; border-radius: 14px; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; background: #F8FAFC; color: #0F172A; font-weight: 800; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: all 0.12s ease; }',
+      '.ab-tab:hover { border-color: #8B5CF6; background: #F5F3FF; }',
+      '.ab-tab:active { transform: translateY(2px); border-bottom-width: 2px; }',
+      '.ab-tab.active { background: #8B5CF6; color: #FFFFFF; border-color: #7C3AED; border-bottom-color: #6D28D9; }',
+      '.ab-member-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }',
+      '.ab-chip { padding: 6px 12px; border-radius: 999px; border: 2px solid #E2E8F0; background: #F8FAFC; color: #334155; font-size: 0.83rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.12s ease; }',
+      '.ab-chip:hover { border-color: #0EA5E9; color: #0369A1; background: #F0F9FF; }',
+      '.ab-chip.active { background: #0EA5E9; border-color: #0284C7; color: #FFFFFF; }',
+      '.ab-boss-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; background: linear-gradient(135deg, #FFF7ED, #FFF1F2); border: 2px solid #FDBA74; border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; color: #0F172A; }',
+      '.ab-boss-avatar { width: 60px; height: 60px; border-radius: 16px; background: #FFFFFF; border: 2px solid #FB923C; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15); }',
       '.ab-qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }',
-      '.ab-flashcard { background: var(--card-2, #0c1324); border: 1px solid var(--border, rgba(148,163,184,0.25)); border-radius: 12px; padding: 14px; cursor: pointer; transition: border-color 0.15s ease; }',
-      '.ab-flashcard:hover { border-color: var(--cyan, #38bdf8); }',
-      '.ab-code { font-family: var(--font-mono, Consolas, "Courier New", monospace); background: rgba(2,6,23,0.55); padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(148,163,184,0.22); font-size: 0.88em; direction: ltr; unicode-bidi: embed; }',
-      '.ab-deck-grid { display: grid; gap: 14px; }',
-      '.ab-pitch-box { background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.22); border-radius: 10px; padding: 13px; line-height: 1.65; }',
+      '.ab-flashcard { background: #F8FAFC; border: 2px solid #CBD5E1; border-bottom: 4px solid #94A3B8; border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: all 0.14s ease; color: #0F172A; }',
+      '.ab-flashcard:hover { border-color: #0EA5E9; background: #F0F9FF; }',
+      '.ab-flashcard.open { background: #ECFDF5; border-color: #34D399; border-bottom-color: #15803D; }',
+      '.ab-code { font-family: var(--font-mono, "Cascadia Code", Consolas, monospace); background: #F1F5F9; color: #0369A1; padding: 2px 6px; border-radius: 6px; border: 1px solid #CBD5E1; font-size: 0.87em; font-weight: 700; direction: ltr; unicode-bidi: embed; }',
+      '.ab-deck-grid { display: grid; gap: 16px; }',
+      '.ab-pitch-box { background: #F0F9FF; border: 2px solid #BAE6FD; border-radius: 12px; padding: 14px; line-height: 1.68; color: #0F172A; }',
+      '.ab-pitch-box.emerald { background: #ECFDF5; border-color: #A7F3D0; }',
       '@media (max-width: 680px) { .ab-boss-banner { grid-template-columns: 1fr; text-align: center; } .ab-boss-avatar { margin: 0 auto; } }'
     ].join('\n');
     document.head.appendChild(style);
@@ -102,6 +111,11 @@
     if (typeof h.setCombo === 'function') h.setCombo(val);
   }
 
+  function celebrate() {
+    var h = app();
+    if (typeof h.celebrate === 'function') h.celebrate();
+  }
+
   function awardXP(amount, badgeId, labelAr, labelEn) {
     var h = app();
     if (typeof h.awardXP === 'function') {
@@ -119,7 +133,9 @@
   }
 
   function codeFmt(text) {
-    return esc(text).replace(/`([^`]+)`/g, '<code class="ab-code">$1</code>');
+    return esc(text)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="ab-code">$1</code>');
   }
 
   // =========================================================================
@@ -681,7 +697,6 @@
 
   // 30 Bilingual Professor Oral-Exam Questions covering Whole System + all 11 members
   var BOSS_QUESTIONS = [
-    // Whole System (4)
     {
       id: 'sys-1',
       owner: 'all',
@@ -746,8 +761,6 @@
       expAr: 'صحيح! 20 فيلماً (101–120)، 4 قاعات (IMAX, VIP, Standard, 3D)، 12 موعداً، و6 تذاكر مبدئية عبر `SampleData::loadAllSampleData()`.',
       expEn: 'Correct! 20 movies (101–120), 4 halls (5×6), 12 schedules (201–212), and 6 initial tickets (5001–5006).'
     },
-
-    // Kareem (3)
     {
       id: 'kar-1',
       owner: 'kareem',
@@ -796,8 +809,6 @@
       expAr: 'صحيح! مصفوفة `vertices` ثابتة داخل الكائن، لكن كل `AdjNode` حُجز بـ `new`، لذلك يمر `~Graph()` على كل قائمة ويحذفها عقدة بعقدة.',
       expEn: 'Right! While `vertices` is a member array, every `AdjNode` is heap-allocated with `new`, so `~Graph()` walks and deletes each chain.'
     },
-
-    // Ali Ebrahim DS (4)
     {
       id: 'ali-1',
       owner: 'ali',
@@ -862,8 +873,6 @@
       expAr: 'صحيح! Separate Chaining يخزن كل المتصادمين في قائمة مترابطة داخل `buckets[10]`، و`~HashTable()` يمر على الـ 31 خانة ويحذف كل سلسلة.',
       expEn: 'Correct! Separate Chaining chains colliding `HashNode*` entries under `buckets[10]`, and `~HashTable()` frees all 31 chains.'
     },
-
-    // Ziad Shouq DS (2)
     {
       id: 'zs-1',
       owner: 'ziad-shouq',
@@ -896,8 +905,6 @@
       expAr: 'ممتاز! لأن Binary Search و Insertion Sort يحتاجان فهرسة عشوائية `movies[i]`، تقوم `toArray()` بتصدير القائمة بأمان ثم يتحرر المؤقت بـ `delete[]`.',
       expEn: 'Spot on! Insertion Sort and Binary Search need indexed `movies[i]` access, so `toArray()` exports a temporary array safely.'
     },
-
-    // Ziad Hosny (2)
     {
       id: 'zh-1',
       owner: 'ziad-hosny',
@@ -930,8 +937,6 @@
       expAr: 'ممتاز! مع تغطية الحالات الحدية: القائمة الفارغة، عقدة وحيدة، حذف `head` (تحديث `head->prev = nullptr`)، وحذف `tail` (تحديث `tail->next = nullptr`).',
       expEn: 'Correct! Alongside edge cases: empty list, single node, deleting `head` (`head->prev = nullptr`), and deleting `tail` (`tail->next = nullptr`).'
     },
-
-    // Abdullah Mousa (2)
     {
       id: 'am-1',
       owner: 'abdullah-mousa',
@@ -964,8 +969,6 @@
       expAr: 'ممتاز! فحص `isEmpty()` قبل لمس `topNode->data` يمنع Segmentation Fault ويجعل الخيار 11 آمنًا تماماً.',
       expEn: 'Correct! Guarding with `isEmpty()` before dereferencing `topNode` prevents null-pointer crashes.'
     },
-
-    // Mohamed Al-Halisi (2)
     {
       id: 'mh-1',
       owner: 'mohamed',
@@ -998,8 +1001,6 @@
       expAr: 'صحيح! بدون `rearNode` سيستغرق كل `enqueue` زمناً `O(n)` للوصول للذيل؛ مع `rearNode` يصبح `O(1)`.',
       expEn: 'Correct! Without `rearNode`, every `enqueue` would traverse `O(n)` from `frontNode`; `rearNode` makes it `O(1)`.'
     },
-
-    // Ahmed Sameh (2)
     {
       id: 'as-1',
       owner: 'ahmed',
@@ -1032,8 +1033,6 @@
       expAr: 'دقيق جداً! فحص `peek()` يتأكد أن الحرف التالي هو نهاية السطر أو مسافة فقط وليس أحرفاً مثل `abc`.',
       expEn: 'Exact! Checking `peek()` rejects trailing characters like `"12abc"` so only clean numbers pass.'
     },
-
-    // Abdullah (3)
     {
       id: 'abd-1',
       owner: 'abdullah',
@@ -1082,8 +1081,6 @@
       expAr: 'ممتاز! شرط Binary Search هو أن يكون العنصر الذي نبحث به مرتباً.',
       expEn: 'Spot on! Binary Search requires the array to be sorted by the search key.'
     },
-
-    // Saif Ebrahim (2)
     {
       id: 'sf-1',
       owner: 'saif',
@@ -1116,8 +1113,6 @@
       expAr: 'دقيق! هذا يربط وحدة Saif (`Hall`) بوحدة Mohamed (`WaitlistQueue`) بسلاسة.',
       expEn: 'Exact! That cleanly bridges Saif\'s `Hall` module with Mohamed\'s `WaitlistQueue`.'
     },
-
-    // Amr (2)
     {
       id: 'amr-1',
       owner: 'amr',
@@ -1150,8 +1145,6 @@
       expAr: 'ممتاز! كما تحجز المقاعد المقابلة للتذاكر الـ 6 داخل القاعات لتطابق حالة `Hall::seats` مع `HashTable`.',
       expEn: 'Spot on! It even marks the corresponding seats in `Hall` so `HashTable` and `Hall::seats` match.'
     },
-
-    // Abu Bakr (2)
     {
       id: 'ab-1',
       owner: 'abubakr',
@@ -1191,7 +1184,7 @@
   // =========================================================================
   var world3State = {
     idx: 0,
-    answers: {}, // scenarioId -> { chosen, isCorrect, xpEarned }
+    answers: {},
     combo: 0,
     bestCombo: 0,
     totalArenaXP: 0
@@ -1214,7 +1207,6 @@
       var html = '';
       html += '<div class="ab-wrap">';
 
-      // Top Arena HUD card
       html += '<div class="ab-card">';
       html += '<div class="ab-header-row">';
       html += '<div>';
@@ -1232,10 +1224,8 @@
       html += '</div>';
       html += '</div>';
 
-      // Progress bar
       html += '<div class="ab-progress-track"><div class="ab-progress-fill" style="width:' + pct + '%"></div></div>';
 
-      // Scenario dot navigator
       html += '<div class="ab-dot-nav">';
       ARENA_SCENARIOS.forEach(function (item, i) {
         var a = state.answers[item.id];
@@ -1247,17 +1237,15 @@
       });
       html += '</div>';
 
-      // Active scenario card
       html += '<div class="ab-scenario-box">';
       html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
       html += '<span class="ab-badge">' + esc(sc.tag) + '</span>';
-      html += '<span style="font-size:0.84rem;color:var(--muted,#94a3b8);font-weight:700;">' + esc(t('سيناريو ' + (state.idx + 1) + ' من 10', 'Scenario ' + (state.idx + 1) + ' of 10')) + '</span>';
+      html += '<span style="font-size:0.84rem;color:#475569;font-weight:800;">' + esc(t('سيناريو ' + (state.idx + 1) + ' من 10', 'Scenario ' + (state.idx + 1) + ' of 10')) + '</span>';
       html += '</div>';
-      html += '<h3 style="margin:0 0 8px;font-size:1.15rem;">' + esc(ar ? sc.titleAr : sc.titleEn) + '</h3>';
-      html += '<p style="margin:0;font-size:1rem;line-height:1.65;">' + codeFmt(ar ? sc.promptAr : sc.promptEn) + '</p>';
+      html += '<h3 style="margin:0 0 8px;font-size:1.15rem;color:#0F172A;">' + esc(ar ? sc.titleAr : sc.titleEn) + '</h3>';
+      html += '<p style="margin:0;font-size:1rem;line-height:1.68;color:#1E293B;">' + codeFmt(ar ? sc.promptAr : sc.promptEn) + '</p>';
       html += '</div>';
 
-      // Two competing DS choice cards
       html += '<div class="ab-choices-grid">';
       sc.options.forEach(function (opt) {
         var cls = 'ab-choice-btn';
@@ -1272,22 +1260,20 @@
       });
       html += '</div>';
 
-      // Bilingual feedback after answering
       if (currentAns) {
         html += '<div class="ab-feedback ' + (currentAns.isCorrect ? 'ok' : 'bad') + '">';
-        html += '<div style="font-weight:800;margin-bottom:6px;">';
+        html += '<div style="font-weight:800;margin-bottom:6px;color:#0F172A;">';
         if (currentAns.isCorrect) {
-          html += '✅ ' + esc(t('قرار هندسي صحيح!', 'Right Architectural Choice!')) + ' <span style="color:#fbbf24;">(+' + currentAns.xpEarned + ' XP)</span>';
+          html += '✅ ' + esc(t('قرار هندسي صحيح!', 'Right Architectural Choice!')) + ' <span style="color:#B45309;">(+' + currentAns.xpEarned + ' XP)</span>';
         } else {
           html += '❌ ' + esc(t('اختيار غير مناسب لهذه الحالة', 'Suboptimal Choice for This Case'));
         }
         html += '</div>';
-        html += '<div style="margin-bottom:8px;">' + codeFmt(ar ? sc.explainAr : sc.explainEn) + '</div>';
-        html += '<div style="font-size:0.86rem;color:var(--muted,#94a3b8);border-top:1px solid rgba(148,163,184,0.2);padding-top:8px;">' + codeFmt(ar ? sc.explainEn : sc.explainAr) + '</div>';
+        html += '<div style="margin-bottom:8px;color:#0F172A;">' + codeFmt(ar ? sc.explainAr : sc.explainEn) + '</div>';
+        html += '<div style="font-size:0.87rem;color:#475569;border-top:1px solid #CBD5E1;padding-top:8px;">' + codeFmt(ar ? sc.explainEn : sc.explainAr) + '</div>';
         html += '</div>';
       }
 
-      // Navigation & Reset
       html += '<div class="ab-btn-row">';
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
       html += '<button type="button" class="ab-btn" id="ab-prev-sc" ' + (state.idx === 0 ? 'disabled' : '') + '>' + esc(t('← السابق', '← Previous')) + '</button>';
@@ -1296,11 +1282,10 @@
       html += '<button type="button" class="ab-btn" id="ab-reset-arena">🔄 ' + esc(t('إعادة الساحة', 'Reset Arena')) + '</button>';
       html += '</div>';
 
-      // Completion banner when all 10 answered
       if (solvedCount === ARENA_SCENARIOS.length) {
-        html += '<div class="ab-subcard" style="margin-top:14px;border-color:#34d399;text-align:center;">';
-        html += '<div style="font-size:1.15rem;font-weight:800;color:#34d399;margin-bottom:4px;">🏆 ' + esc(t('أتممت ساحة القرارات العشرة!', 'All 10 Decision Scenarios Completed!')) + '</div>';
-        html += '<div style="color:var(--muted,#94a3b8);">' + esc(t(
+        html += '<div class="ab-subcard" style="margin-top:14px;background:#ECFDF5;border-color:#34D399;text-align:center;">';
+        html += '<div style="font-size:1.15rem;font-weight:800;color:#15803D;margin-bottom:4px;">🏆 ' + esc(t('أتممت ساحة القرارات العشرة!', 'All 10 Decision Scenarios Completed!')) + '</div>';
+        html += '<div style="color:#065F46;font-weight:700;">' + esc(t(
           'النتيجة: ' + correctCount + ' / 10 صحيحة (' + accuracy + '%) — أعلى سلسلة Combo: ' + state.bestCombo,
           'Score: ' + correctCount + ' / 10 correct (' + accuracy + '%) — Best Combo Streak: ' + state.bestCombo
         )) + '</div>';
@@ -1310,7 +1295,6 @@
       html += '</div></div>';
       container.innerHTML = html;
 
-      // Wire events
       var jumpBtns = container.querySelectorAll('[data-jump]');
       for (var i = 0; i < jumpBtns.length; i++) {
         jumpBtns[i].addEventListener('click', function () {
@@ -1336,6 +1320,9 @@
               state.totalArenaXP += xp;
               awardXP(xp, scBadge, 'ساحة القرارات: ' + sc.titleAr, 'Decision Arena: ' + sc.titleEn);
             }
+            if (state.combo >= 3) {
+              celebrate();
+            }
             if (state.combo >= 5 && !hasBadge('arena-combo-5')) {
               awardXP(50, 'arena-combo-5', 'سلسلة 5 إجابات متتالية في الساحة!', '5-Streak Decision Arena Master!');
             }
@@ -1347,6 +1334,7 @@
 
           var allNow = Object.keys(state.answers);
           if (allNow.length === ARENA_SCENARIOS.length) {
+            celebrate();
             var allRight = allNow.every(function (k) { return state.answers[k].isCorrect; });
             if (allRight && !hasBadge('arena-perfect-10')) {
               awardXP(100, 'arena-perfect-10', 'بطل ساحة القرارات 10/10!', 'Decision Arena 10/10 Champion!');
@@ -1427,7 +1415,6 @@
       if (state.qIndex >= qs.length) state.qIndex = 0;
       var activeMember = getMemberObj(state.memberFilter);
 
-      // Compute Boss HP and Readiness across the active filtered deck
       var totalQ = qs.length;
       var answeredInFilter = 0;
       var correctInFilter = 0;
@@ -1443,24 +1430,22 @@
       var html = '';
       html += '<div class="ab-wrap">';
 
-      // Top Filter + Mode Bar
       html += '<div class="ab-card">';
       html += '<div class="ab-header-row">';
       html += '<div>';
-      html += '<h2 class="ab-title">🎓 ' + esc(t('مواجهة الدكتور وبطاقات الدفاع للـ 11 عضو', 'Professor Boss Fight & 11-Member Defense Deck')) + '</h2>';
+      html += '<h2 class="ab-title">🎓 ' + esc(t('قلعة الدكتور وبطاقات الدفاع للـ 11 عضو', 'Professor Boss Castle & 11-Member Defense Deck')) + '</h2>';
       html += '<p class="ab-muted">' + esc(t(
-        'اختبر نفسك أمام أسئلة المناقشة الشفوية (30 سؤالاً ثنائي اللغة) أو راجع عرض الـ 60 ثانية بالعربي والإنجليزي لكل عضو.',
+        'اختبر نفسك أمام 30 سؤالاً ثنائي اللغة للمناقشة الشفوية، أو راجع عرض الـ 60 ثانية بالعربي والإنجليزي لكل عضو.',
         'Battle 30 bilingual oral-defense questions or review the 60-second English + Arabic pitch & Q&A flashcards for all 11 members.'
       )) + '</p>';
       html += '</div>';
       html += '<div class="ab-tabs">';
-      html += '<button type="button" class="ab-tab ' + (state.mode === 'boss' ? 'active' : '') + '" data-mode="boss">🐉 ' + esc(t('اختبار الدكتور (Boss Fight)', 'Professor Boss Fight')) + '</button>';
+      html += '<button type="button" class="ab-tab ' + (state.mode === 'boss' ? 'active' : '') + '" data-mode="boss">👑 ' + esc(t('اختبار الدكتور (Boss Fight)', 'Professor Boss Fight')) + '</button>';
       html += '<button type="button" class="ab-tab ' + (state.mode === 'deck' ? 'active' : '') + '" data-mode="deck">🃏 ' + esc(t('بطاقات الـ 60 ثانية (Flashcards)', '60s Script & Flashcards')) + '</button>';
       html += '</div>';
       html += '</div>';
 
-      // 11-Member + Whole System Filter Strip
-      html += '<div style="font-size:0.85rem;font-weight:700;color:var(--muted,#94a3b8);">' + esc(t('تصفية حسب العضو أو النظام الكامل:', 'Filter by Whole System or Member:')) + '</div>';
+      html += '<div style="font-size:0.85rem;font-weight:800;color:#475569;">' + esc(t('تصفية حسب العضو أو النظام الكامل:', 'Filter by Whole System or Member:')) + '</div>';
       html += '<div class="ab-member-strip">';
       html += '<button type="button" class="ab-chip ' + (state.memberFilter === 'all' ? 'active' : '') + '" data-mfilter="all">🌐 ' + esc(t('النظام بالكامل (11 عضو)', 'Whole System (All 11)')) + '</button>';
       MEMBERS.forEach(function (m) {
@@ -1469,7 +1454,6 @@
       html += '</div>';
       html += '</div>';
 
-      // MODE 1: BOSS FIGHT QUIZ
       if (state.mode === 'boss') {
         var q = qs[state.qIndex];
         var qAns = state.answers[q.id] || null;
@@ -1477,28 +1461,25 @@
 
         html += '<div class="ab-card">';
 
-        // Boss HP Banner
         html += '<div class="ab-boss-banner">';
-        html += '<div class="ab-boss-avatar">' + (bossHpPct === 0 ? '🏳️' : '👨‍🏫') + '</div>';
+        html += '<div class="ab-boss-avatar">' + (bossHpPct === 0 ? '🏆' : '👨‍🏫') + '</div>';
         html += '<div>';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">';
-        html += '<strong style="font-size:1.05rem;">' + esc(t('دكتور المناقشة الشفوية — ', 'Oral Exam Examiner — ')) + (activeMember ? esc(ar ? activeMember.nameAr : activeMember.nameEn) : esc(t('النظام الكامل', 'Whole System'))) + '</strong>';
-        html += '<span style="font-weight:800;color:' + (bossHpPct === 0 ? '#34d399' : '#f87171') + ';">HP: ' + bossHpPct + '%</span>';
+        html += '<strong style="font-size:1.05rem;color:#0F172A;">' + esc(t('دكتور المناقشة الشفوية — ', 'Oral Exam Examiner — ')) + (activeMember ? esc(ar ? activeMember.nameAr : activeMember.nameEn) : esc(t('النظام الكامل', 'Whole System'))) + '</strong>';
+        html += '<span style="font-weight:800;color:' + (bossHpPct === 0 ? '#15803D' : '#DC2626') + ';">HP: ' + bossHpPct + '%</span>';
         html += '</div>';
         html += '<div class="ab-hp-track"><div class="ab-hp-fill" style="width:' + bossHpPct + '%"></div></div>';
-        html += '<div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted,#94a3b8);margin-top:6px;">';
-        html += '<span>' + esc(t('الجاهزية للامتحان', 'Exam Readiness')) + ': <strong style="color:#34d399;">' + readinessPct + '%</strong> (' + correctInFilter + '/' + totalQ + ')</span>';
+        html += '<div style="display:flex;justify-content:space-between;font-size:0.84rem;color:#475569;margin-top:6px;font-weight:700;">';
+        html += '<span>' + esc(t('الجاهزية للامتحان', 'Exam Readiness')) + ': <strong style="color:#15803D;">' + readinessPct + '%</strong> (' + correctInFilter + '/' + totalQ + ')</span>';
         html += '<span>' + esc(t('الأسئلة المجابة', 'Answered')) + ': ' + answeredInFilter + '/' + totalQ + '</span>';
         html += '</div>';
         html += '</div>';
 
-        // Toggle whole-system Qs when filtering a single member
         if (state.memberFilter !== 'all') {
-          html += '<button type="button" class="ab-btn" id="ab-toggle-sys" style="font-size:0.8rem;">' + esc(state.includeSystemInMember ? t('عرض أسئلة العضو فقط', 'Member-Only Qs') : t('+ دمج أسئلة النظام', '+ Include System Qs')) + '</button>';
+          html += '<button type="button" class="ab-btn" id="ab-toggle-sys" style="font-size:0.82rem;">' + esc(state.includeSystemInMember ? t('عرض أسئلة العضو فقط', 'Member-Only Qs') : t('+ دمج أسئلة النظام', '+ Include System Qs')) + '</button>';
         }
         html += '</div>';
 
-        // Question dots
         html += '<div class="ab-dot-nav">';
         qs.forEach(function (item, i) {
           var a = state.answers[item.id];
@@ -1510,19 +1491,17 @@
         });
         html += '</div>';
 
-        // Active Question
         html += '<div class="ab-scenario-box">';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">';
         html += '<div style="display:flex;gap:6px;flex-wrap:wrap;">';
         html += '<span class="ab-badge">' + esc(q.tag) + '</span>';
-        html += '<span class="ab-badge" style="background:rgba(168,85,247,0.16);border-color:rgba(168,85,247,0.35);color:#c084fc;">' + esc(qOwnerObj ? (ar ? qOwnerObj.nameAr : qOwnerObj.nameEn) : t('النظام بالكامل', 'Whole System')) + '</span>';
+        html += '<span class="ab-badge violet">' + esc(qOwnerObj ? (ar ? qOwnerObj.nameAr : qOwnerObj.nameEn) : t('النظام بالكامل', 'Whole System')) + '</span>';
         html += '</div>';
-        html += '<span style="font-size:0.84rem;color:var(--muted,#94a3b8);font-weight:700;">' + esc(t('سؤال ' + (state.qIndex + 1) + ' من ' + totalQ, 'Question ' + (state.qIndex + 1) + ' of ' + totalQ)) + '</span>';
+        html += '<span style="font-size:0.84rem;color:#475569;font-weight:800;">' + esc(t('سؤال ' + (state.qIndex + 1) + ' من ' + totalQ, 'Question ' + (state.qIndex + 1) + ' of ' + totalQ)) + '</span>';
         html += '</div>';
-        html += '<h3 style="margin:0;font-size:1.12rem;line-height:1.55;">' + codeFmt(ar ? q.qAr : q.qEn) + '</h3>';
+        html += '<h3 style="margin:0;font-size:1.12rem;line-height:1.6;color:#0F172A;">' + codeFmt(ar ? q.qAr : q.qEn) + '</h3>';
         html += '</div>';
 
-        // Options
         html += '<div class="ab-choices-grid">';
         q.options.forEach(function (opt, idx) {
           var cls = 'ab-choice-btn';
@@ -1536,23 +1515,20 @@
         });
         html += '</div>';
 
-        // Feedback
         if (qAns) {
           html += '<div class="ab-feedback ' + (qAns.isCorrect ? 'ok' : 'bad') + '">';
-          html += '<div style="font-weight:800;margin-bottom:6px;">' + (qAns.isCorrect ? '💥 ' + esc(t('ضربة قوية للدكتور! (+35 XP)', 'Direct Hit on the Boss! (+35 XP)')) : '🛡️ ' + esc(t('راجع هذه النقطة قبل المناقشة', 'Review This Before the Oral Exam'))) + '</div>';
-          html += '<div style="margin-bottom:6px;">' + codeFmt(ar ? q.expAr : q.expEn) + '</div>';
-          html += '<div style="font-size:0.85rem;color:var(--muted,#94a3b8);border-top:1px solid rgba(148,163,184,0.2);padding-top:6px;">' + codeFmt(ar ? q.expEn : q.expAr) + '</div>';
+          html += '<div style="font-weight:800;margin-bottom:6px;color:#0F172A;">' + (qAns.isCorrect ? '💥 ' + esc(t('ضربة قوية للدكتور! (+35 XP)', 'Direct Hit on the Boss! (+35 XP)')) : '🛡️ ' + esc(t('راجع هذه النقطة قبل المناقشة', 'Review This Before the Oral Exam'))) + '</div>';
+          html += '<div style="margin-bottom:6px;color:#0F172A;">' + codeFmt(ar ? q.expAr : q.expEn) + '</div>';
+          html += '<div style="font-size:0.86rem;color:#475569;border-top:1px solid #CBD5E1;padding-top:6px;">' + codeFmt(ar ? q.expEn : q.expAr) + '</div>';
           html += '</div>';
         }
 
-        // Boss Defeated Banner
         if (bossHpPct === 0 && totalQ > 0) {
-          html += '<div class="ab-subcard" style="border-color:#34d399;text-align:center;margin-bottom:14px;">';
-          html += '<div style="font-size:1.2rem;font-weight:800;color:#34d399;">🏆 ' + esc(t('تم هزيمة الدكتور! جاهزية 100% للمناقشة!', 'Professor Boss Defeated! 100% Oral Defense Ready!')) + '</div>';
+          html += '<div class="ab-subcard" style="background:#ECFDF5;border-color:#34D399;text-align:center;margin-bottom:14px;">';
+          html += '<div style="font-size:1.2rem;font-weight:800;color:#15803D;">🏆 ' + esc(t('تم هزيمة الدكتور! جاهزية 100% للمناقشة!', 'Professor Boss Defeated! 100% Oral Defense Ready!')) + '</div>';
           html += '</div>';
         }
 
-        // Nav row
         html += '<div class="ab-btn-row">';
         html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
         html += '<button type="button" class="ab-btn" id="ab-boss-prev" ' + (state.qIndex === 0 ? 'disabled' : '') + '>' + esc(t('← السابق', '← Previous')) + '</button>';
@@ -1561,56 +1537,52 @@
         html += '<button type="button" class="ab-btn" id="ab-boss-reset">🔄 ' + esc(t('إعادة الاختبار', 'Reset Boss Fight')) + '</button>';
         html += '</div>';
 
-        html += '</div>'; // end boss card
+        html += '</div>';
       } else {
-        // MODE 2: 60-SECOND SCRIPT & FLASHCARD DECK
         html += '<div class="ab-deck-grid">';
 
-        // Always show Shared 30-Second System Overview when Whole System is selected
         if (state.memberFilter === 'all') {
           html += '<div class="ab-card">';
           html += '<div class="ab-header-row" style="margin-bottom:10px;">';
-          html += '<h3 style="margin:0;color:var(--accent,#38bdf8);">📢 ' + esc(t('الملخص الموحد للنظام في 30 ثانية (إلزامي على الجميع)', 'Shared 30-Second System Overview (Everyone Must Know)')) + '</h3>';
+          html += '<h3 style="margin:0;color:#0369A1;">📢 ' + esc(t('الملخص الموحد للنظام في 30 ثانية (إلزامي على الجميع)', 'Shared 30-Second System Overview (Everyone Must Know)')) + '</h3>';
           html += '<span class="ab-badge">Group 12 Architecture</span>';
           html += '</div>';
-          html += '<div class="ab-pitch-box" dir="rtl" style="margin-bottom:10px;"><strong>بالعربي:</strong> المشروع هو نظام حجز تذاكر سينما بلغة C++ بدون استخدام STL، محمّل بـ 20+ فيلم و4 قاعات و12 جدول و6 تذاكر تجريبية. الأفلام متخزنة في Singly Linked List ومفهرسة في AVL Tree، الجداول في Doubly و Circular Linked List، المقاعد في 2D Array، التذاكر في Hash Table، سجل التراجع Undo في Stack، قائمة الانتظار في Queue، والعلاقات بين الأفلام والقاعات والمواعيد في Graph.</div>';
-          html += '<div class="ab-pitch-box" dir="ltr"><strong>In English:</strong> "Our project is a menu-driven C++ Cinema &amp; Event Ticket Booking System built manually without STL containers (<code>vector</code>, <code>list</code>, <code>stack</code>, <code>queue</code>, <code>map</code>, <code>unordered_map</code>). It preloads 20+ sample movies, 4 halls, 12 schedules, and 6 sample tickets. Movies live in a Singly Linked List and are indexed by ID in an AVL Tree for O(log n) lookup. Schedules use a Doubly Linked List (forward/backward) and a Circular Linked List (repeating cycles). Each hall uses a 2D Array seat map. Tickets are hashed in a Hash Table for O(1) lookup and pushed onto a Stack for Undo, while sold-out shows enqueue customers in a Queue waitlist. A Graph (adjacency list) links Movies, Halls, and Schedules."</div>';
+          html += '<div class="ab-pitch-box emerald" dir="rtl" style="margin-bottom:10px;"><strong>بالعربي:</strong> المشروع هو نظام حجز تذاكر سينما بلغة C++ بدون استخدام STL، محمّل بـ 20+ فيلم و4 قاعات و12 جدول و6 تذاكر تجريبية. الأفلام متخزنة في Singly Linked List ومفهرسة في AVL Tree، الجداول في Doubly و Circular Linked List، المقاعد في 2D Array، التذاكر في Hash Table، سجل التراجع Undo في Stack، قائمة الانتظار في Queue، والعلاقات بين الأفلام والقاعات والمواعيد في Graph.</div>';
+          html += '<div class="ab-pitch-box" dir="ltr"><strong>In English:</strong> "Our project is a menu-driven C++ Cinema &amp; Event Ticket Booking System built manually without STL containers (<code class="ab-code">vector</code>, <code class="ab-code">list</code>, <code class="ab-code">stack</code>, <code class="ab-code">queue</code>, <code class="ab-code">map</code>, <code class="ab-code">unordered_map</code>). It preloads 20+ sample movies, 4 halls, 12 schedules, and 6 sample tickets. Movies live in a Singly Linked List and are indexed by ID in an AVL Tree for O(log n) lookup. Schedules use a Doubly Linked List (forward/backward) and a Circular Linked List (repeating cycles). Each hall uses a 2D Array seat map. Tickets are hashed in a Hash Table for O(1) lookup and pushed onto a Stack for Undo, while sold-out shows enqueue customers in a Queue waitlist. A Graph (adjacency list) links Movies, Halls, and Schedules."</div>';
           html += '</div>';
         }
 
         var visibleMembers = state.memberFilter === 'all' ? MEMBERS : [activeMember];
         visibleMembers.forEach(function (m) {
           if (!m) return;
+          var deckMastered = hasBadge('deck-' + m.id);
           html += '<div class="ab-card">';
-          html += '<div class="ab-header-row" style="border-bottom:1px solid var(--border,rgba(148,163,184,0.2));padding-bottom:12px;">';
+          html += '<div class="ab-header-row" style="border-bottom:2px solid #E2E8F0;padding-bottom:12px;">';
           html += '<div>';
-          html += '<div style="font-size:1.15rem;font-weight:800;">' + m.num + '. ' + esc(ar ? m.nameAr : m.nameEn) + '</div>';
-          html += '<div class="ab-code" style="margin-top:4px;display:inline-block;">' + esc(m.file) + '</div>';
+          html += '<div style="font-size:1.18rem;font-weight:800;color:#0F172A;">' + m.num + '. ' + esc(ar ? m.nameAr : m.nameEn) + '</div>';
+          html += '<div class="ab-code" style="margin-top:5px;display:inline-block;">' + esc(m.file) + '</div>';
           html += '</div>';
           html += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">';
-          html += '<span class="ab-badge">' + esc(ar ? m.dsAr : m.dsEn) + '</span>';
-          var deckMastered = hasBadge('deck-' + m.id);
+          html += '<span class="ab-badge violet">' + esc(ar ? m.dsAr : m.dsEn) + '</span>';
           html += '<button type="button" class="ab-btn success-btn" data-practice="' + m.id + '">' + (deckMastered ? '🌟 ' + esc(t('تم الإتقان (+50 XP)', 'Mastered (+50 XP)')) : '✅ ' + esc(t('تمت المراجعة (+50 XP)', 'Mark Practiced (+50 XP)'))) + '</button>';
           html += '</div>';
           html += '</div>';
 
-          // 60-second pitches (both AR and EN visible for instant oral prep)
-          html += '<div class="ab-pitch-box" dir="rtl" style="margin-bottom:10px;"><strong>🎙️ شرح الـ 60 ثانية بالعربي:</strong> ' + codeFmt(m.scriptAr) + '</div>';
-          html += '<div class="ab-pitch-box" dir="ltr" style="margin-bottom:12px;"><strong>🎙️ 60-Second English Pitch:</strong> ' + codeFmt(m.scriptEn) + '</div>';
+          html += '<div class="ab-pitch-box emerald" dir="rtl" style="margin-bottom:10px;"><strong>🎙️ شرح الـ 60 ثانية بالعربي:</strong> ' + codeFmt(m.scriptAr) + '</div>';
+          html += '<div class="ab-pitch-box" dir="ltr" style="margin-bottom:14px;"><strong>🎙️ 60-Second English Pitch:</strong> ' + codeFmt(m.scriptEn) + '</div>';
 
-          // Interactive Flashcards (click to flip/reveal answer)
-          html += '<div style="font-size:0.86rem;font-weight:700;color:var(--muted,#94a3b8);margin-bottom:6px;">' + esc(t('بطاقات أسئلة الدكتور (اضغط على البطاقة لإظهار/إخفاء الإجابة):', 'Professor Q&A Flashcards (Click card to reveal/hide answer):')) + '</div>';
+          html += '<div style="font-size:0.88rem;font-weight:800;color:#475569;margin-bottom:8px;">' + esc(t('بطاقات أسئلة الدكتور (اضغط على البطاقة لإظهار/إخفاء الإجابة):', 'Professor Q&A Flashcards (Click card to reveal/hide answer):')) + '</div>';
           html += '<div class="ab-qa-grid">';
           m.topQA.forEach(function (qa, qi) {
             var key = m.id + '-' + qi;
             var open = !!state.revealedCards[key];
-            html += '<div class="ab-flashcard" data-flash="' + key + '">';
-            html += '<div style="font-weight:800;color:var(--accent,#38bdf8);margin-bottom:6px;">❓ ' + codeFmt(ar ? qa.qAr : qa.qEn) + '</div>';
+            html += '<div class="ab-flashcard ' + (open ? 'open' : '') + '" data-flash="' + key + '">';
+            html += '<div style="font-weight:800;color:#0369A1;margin-bottom:6px;">❓ ' + codeFmt(ar ? qa.qAr : qa.qEn) + '</div>';
             if (open) {
-              html += '<div style="line-height:1.6;"><strong>' + esc(t('الإجابة:', 'Answer:')) + '</strong> ' + codeFmt(ar ? qa.aAr : qa.aEn) + '</div>';
-              html += '<div style="font-size:0.82rem;color:var(--muted,#94a3b8);margin-top:6px;border-top:1px solid rgba(148,163,184,0.2);padding-top:5px;">' + codeFmt(ar ? qa.aEn : qa.aAr) + '</div>';
+              html += '<div style="line-height:1.6;color:#0F172A;"><strong>' + esc(t('الإجابة:', 'Answer:')) + '</strong> ' + codeFmt(ar ? qa.aAr : qa.aEn) + '</div>';
+              html += '<div style="font-size:0.83rem;color:#475569;margin-top:6px;border-top:1px solid #A7F3D0;padding-top:6px;">' + codeFmt(ar ? qa.aEn : qa.aAr) + '</div>';
             } else {
-              html += '<div style="font-size:0.84rem;color:var(--muted,#94a3b8);">👆 ' + esc(t('اضغط لاختبار نفسك وإظهار الإجابة', 'Click to test yourself & reveal answer')) + '</div>';
+              html += '<div style="font-size:0.85rem;color:#64748B;font-weight:700;">👆 ' + esc(t('اضغط لاختبار نفسك وإظهار الإجابة', 'Click to test yourself & reveal answer')) + '</div>';
             }
             html += '</div>';
           });
@@ -1625,7 +1597,6 @@
       html += '</div>';
       container.innerHTML = html;
 
-      // Wire mode tabs
       var modeBtns = container.querySelectorAll('[data-mode]');
       for (var i = 0; i < modeBtns.length; i++) {
         modeBtns[i].addEventListener('click', function () {
@@ -1634,7 +1605,6 @@
         });
       }
 
-      // Wire member filter chips
       var filterBtns = container.querySelectorAll('[data-mfilter]');
       for (var j = 0; j < filterBtns.length; j++) {
         filterBtns[j].addEventListener('click', function () {
@@ -1644,7 +1614,6 @@
         });
       }
 
-      // Wire boss controls
       var toggleSysBtn = container.querySelector('#ab-toggle-sys');
       if (toggleSysBtn) {
         toggleSysBtn.addEventListener('click', function () {
@@ -1678,8 +1647,11 @@
             var allCleared = activeQs.every(function (item) {
               return state.answers[item.id] && state.answers[item.id].isCorrect;
             });
-            if (allCleared && !hasBadge('boss-win-' + state.memberFilter)) {
-              awardXP(120, 'boss-win-' + state.memberFilter, 'هزيمة دكتور المناقشة (' + state.memberFilter + ')', 'Defeated Professor Boss (' + state.memberFilter + ')');
+            if (allCleared) {
+              celebrate();
+              if (!hasBadge('boss-win-' + state.memberFilter)) {
+                awardXP(120, 'boss-win-' + state.memberFilter, 'هزيمة دكتور المناقشة (' + state.memberFilter + ')', 'Defeated Professor Boss (' + state.memberFilter + ')');
+              }
             }
           }
           render();
@@ -1697,7 +1669,6 @@
         render();
       });
 
-      // Wire flashcards & practice buttons
       var flashCards = container.querySelectorAll('[data-flash]');
       for (var f = 0; f < flashCards.length; f++) {
         flashCards[f].addEventListener('click', function () {
@@ -1713,7 +1684,8 @@
           var mid = this.getAttribute('data-practice');
           var mem = getMemberObj(mid);
           awardXP(50, 'deck-' + mid, 'إتقان بطاقة: ' + (mem ? mem.nameAr : mid), 'Mastered Deck: ' + (mem ? mem.nameEn : mid));
-          this.textContent = '🌟 ' + t('تم تسجيل النقاط!', 'XP Awarded!');
+          celebrate();
+          this.textContent = '🌟 ' + t('تم الإتقان (+50 XP)', 'Mastered (+50 XP)');
         });
       }
     }
@@ -1740,7 +1712,6 @@
     }
   }
 
-  // Register World 3 & World 4 with window.HubApp
   var hub = window.HubApp;
   if (hub) {
     if (typeof hub.registerWorld3 === 'function') hub.registerWorld3(registerWorld3);
