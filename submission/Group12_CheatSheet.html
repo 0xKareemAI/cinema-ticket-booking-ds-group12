@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group 12 — Individual Assessment Cheat Sheet</title>
+  <style>
+    :root {
+      --bg: #0b1020; --card: #121a2f; --card2: #0f1628; --text: #eef2ff;
+      --muted: #a5b4d4; --accent: #38bdf8; --success: #34d399; --warn: #fbbf24;
+      --border: rgba(148,163,184,0.22);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fb; --card: #ffffff; --card2: #f8fafc; --text: #0f172a;
+        --muted: #475569; --accent: #0284c7; --success: #059669; --warn: #d97706;
+        --border: rgba(15,23,42,0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    h1 { margin: 8px 0 6px; font-size: 1.65rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    code { font-family: Consolas, monospace; background: var(--card2); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border); font-size: 0.9em; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--accent); color: #061224; }
+    .box { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #061224; border-color: var(--accent); }
+    .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    input[type="search"] { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); color: var(--text); width: 240px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <span class="pill">Group 12 — Individual Assessment Prep</span>
+      <h1>Everyone's Cheat Sheet: Overall System + Your Data Structure</h1>
+      <p style="color: var(--muted); margin: 0;">Select your name below to review the shared 30-second system overview, your 60-second explanation (English + Arabic), and likely professor Q&amp;A.</p>
+    </header>
+
+    <section class="card">
+      <h2>Part 1: The Overall System (Everyone Must Know This)</h2>
+      <p>
+        "Our project is a <strong>menu-driven C++ Cinema &amp; Event Ticket Booking System</strong> built manually without STL containers (<code>vector</code>, <code>list</code>, <code>stack</code>, <code>queue</code>, <code>map</code>, <code>unordered_map</code>). It preloads <strong>20+ sample movies, 4 halls, 12 schedules, and sample tickets</strong>. Movies are stored in a <strong>Singly Linked List</strong> and indexed by ID in an <strong>AVL Tree</strong> for O(log n) lookup. Schedules use a <strong>Doubly Linked List</strong> (forward/backward browsing) and a <strong>Circular Linked List</strong> (repeating showtimes). Each hall uses a <strong>2D Array</strong> seat map. Ticket reservations are stored in a <strong>Hash Table</strong> for O(1) lookup and pushed onto a <strong>Stack</strong> for Undo, while sold-out shows enqueue customers in a <strong>Queue</strong> waitlist. Finally, a <strong>Graph</strong> (adjacency list) links Movies, Halls, and Schedules."
+      </p>
+      <div class="box" dir="rtl">
+        <strong>بالعربي باختصار:</strong> المشروع هو نظام حجز تذاكر سينما بلغة C++ بدون استخدام STL، محمّل بـ 20+ فيلم و4 قاعات و12 جدول وتذاكر تجريبية. الأفلام متخزنة في Singly Linked List ومفهرسة في AVL Tree، الجداول في Doubly و Circular Linked List، المقاعد في 2D Array، التذاكر في Hash Table، سجل التراجع Undo في Stack، قائمة الانتظار في Queue، والعلاقات بين الأفلام والقاعات والمواعيد في Graph.
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0; border:none; padding:0;">Part 2: Select Your Name</h2>
+        <input id="searchInput" type="search" placeholder="Filter by name or DS...">
+      </div>
+      <div id="memberTabs" class="tabs"></div>
+      <div id="detailPanel" class="box"></div>
+    </section>
+
+    <section class="card">
+      <h2>Part 3: Big-O Time Complexity Reference</h2>
+      <table>
+        <thead><tr><th>Operation</th><th>Structure / Algorithm</th><th>Complexity</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Search Movie by ID</td><td>AVL Tree</td><td style="color:var(--success);font-family:monospace;">O(log n)</td><td>Balanced via LL/RR/LR/RL rotations</td></tr>
+          <tr><td>Lookup Ticket by ID</td><td>Hash Table</td><td style="color:var(--success);font-family:monospace;">O(1) avg</td><td>ticketId % 31 bucket + short chain</td></tr>
+          <tr><td>Search Movie by Title</td><td>Linear Search</td><td style="color:var(--warn);font-family:monospace;">O(n)</td><td>Scans unsorted titles sequentially</td></tr>
+          <tr><td>Sort Movies by ID</td><td>Insertion Sort</td><td style="color:var(--warn);font-family:monospace;">O(n²)</td><td>Shifts elements in nested loops</td></tr>
+          <tr><td>Binary Search by ID</td><td>Binary Search</td><td style="color:var(--success);font-family:monospace;">O(log n)</td><td>Halves sorted array each iteration</td></tr>
+          <tr><td>Undo / Waitlist</td><td>Stack / Queue</td><td style="color:var(--success);font-family:monospace;">O(1)</td><td>Direct pointer update at top / front &amp; rear</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const members = [
+      { name: "1. Kareem (Leader)", file: "Graph.h → Graph.cpp & main.cpp", ds: "Adjacency List Graph + Integration", script: "I implemented the Graph class using an Adjacency List (an array of GraphVertex headers where each vertex has a linked list of AdjNode* edges). It connects Movies, Halls, and Schedules with relation labels like SCREENED_IN and HAS_SCHEDULE. I also integrated all 11 modules into the 15-option menu in main.cpp.", arabic: "نفذت كلاس الـ Graph باستخدام قائمة الجوار لربط الأفلام بالقاعات بالمواعيد، ودمجت كل الملفات في main.cpp.", qa: [{ q: "Why Adjacency List instead of Matrix?", a: "Cinema relationships are sparse; list uses O(V+E) memory instead of O(V²)." }, { q: "How do you prevent leaks?", a: "~Graph() deletes every AdjNode* chain for all vertices." }] },
+      { name: "2. Ali Ebrahim DS", file: "AVLTree.h / HashTable.h → .cpp", ds: "AVL Tree & Hash Table", script: "I implemented the AVL Tree indexing movies by ID using LL/RR/LR/RL rotations so search stays O(log n) even when IDs 101–120 are inserted in sorted order, and the Hash Table (size 31, Separate Chaining) for O(1) average ticket lookup.", arabic: "نفذت AVL Tree لفهرسة الأفلام مع الدورانات الأربعة للحفاظ على O(log n)، و Hash Table بحجم 31 للبحث عن التذاكر في O(1).", qa: [{ q: "Why AVL instead of plain BST?", a: "Sorted IDs 101–120 would skew a plain BST to O(n); AVL keeps it O(log n)." }, { q: "How are collisions handled?", a: "Separate Chaining with HashNode* linked lists per bucket." }] },
+      { name: "3. Ziad Shouq DS", file: "SinglyLinkedList.h → .cpp", ds: "Singly Linked List", script: "I implemented SinglyLinkedList for the dynamic Movie catalog supporting insert, delete by ID, search by ID/title, display, and toArray() export.", arabic: "نفذت Singly Linked List لكتالوج الأفلام (إضافة، حذف، بحث، عرض، وتحويل لمصفوفة وقت الفرز).", qa: [{ q: "Why SLL instead of fixed array?", a: "Dynamic size without pre-allocating a fixed limit." }, { q: "Complexity of deleteMovieById?", a: "O(n) worst case while searching from head." }] },
+      { name: "4. Ziad Hosny", file: "DoublyLinkedList.h → .cpp", ds: "Doubly Linked List", script: "I implemented DoublyLinkedList for Movie Schedules with prev/next pointers and head/tail so users can browse showtimes forward and backward.", arabic: "نفذت Doubly Linked List لمواعيد الأفلام بمؤشري prev و next للتصفح للأمام وللخلف.", qa: [{ q: "Why Doubly Linked List?", a: "Allows bidirectional traversal (displayForward and displayBackward)." }, { q: "Delete edge cases?", a: "Empty, single node, head, tail, and middle node." }] },
+      { name: "5. Abdullah Mousa", file: "Stack.h → .cpp", ds: "Stack (LIFO)", script: "I implemented BookingStack (LIFO) at topNode in O(1). Option 10 pushes each reservation; Option 11 pops the latest action to Undo the booking.", arabic: "نفذت الـ Stack بمبدأ LIFO لتتبع أحدث الحجوزات ودعم التراجع Undo في O(1).", qa: [{ q: "Why Stack for Undo?", a: "Undo always reverts the most recent action first (LIFO) in O(1)." }, { q: "Popping an empty stack?", a: "isEmpty() returns false safely without crashing." }] },
+      { name: "6. Mohamed Al-Halisi", file: "Queue.h → .cpp", ds: "Queue (FIFO)", script: "I implemented WaitlistQueue (FIFO) with frontNode and rearNode in O(1) so sold-out show customers are served fairly in arrival order.", arabic: "نفذت الـ Queue بمبدأ FIFO لقائمة انتظار العروض الممتلئة في O(1).", qa: [{ q: "Why Queue instead of Stack?", a: "Waiting lists must be fair: First-In, First-Out (FIFO)." }, { q: "Last element dequeued?", a: "rearNode is reset to nullptr when count reaches 0." }] },
+      { name: "7. Ahmed Sameh", file: "InputUtils.h → .cpp", ds: "Input Validation", script: "I implemented InputUtils (readInt, readDouble, readNonEmptyString, pauseScreen) so invalid text or out-of-range numbers never crash std::cin.", arabic: "نفذت InputUtils لحماية البرنامج من المدخلات الخاطئة ومنع تعليق std::cin.", qa: [{ q: "Handling 'abc' for an integer?", a: "cin.clear() + cin.ignore() flushes bad input and re-prompts." }, { q: "Why cin.peek()?", a: "Rejects mixed strings like '12abc'." }] },
+      { name: "8. Abdullah", file: "SearchSort.h → .cpp", ds: "Linear Search, Insertion Sort & Binary Search", script: "I implemented Linear Search by title O(n), Insertion Sort by Movie ID O(n²), and Binary Search on sorted movies O(log n) manually.", arabic: "نفذت البحث الخطي بالعنوان O(n)، الترتيب بالإدراج O(n²)، والبحث الثنائي O(log n) يدوياً.", qa: [{ q: "Why Linear Search for titles?", a: "Titles are unsorted; Binary Search needs sorted IDs." }, { q: "Why left + (right - left)/2?", a: "Prevents integer overflow." }] },
+      { name: "9. Saif Ebrahim", file: "Entities.h → Entities.cpp", ds: "2D Seat Matrix (Hall)", script: "I implemented Hall's 2D seat matrix methods: displaySeats ([O]/[X]), bookSeat, cancelSeat with bounds checks, and hasAvailableSeat.", arabic: "نفذت دوال مصفوفة المقاعد 2D لعرض المقاعد [O]/[X] والحجز والإلغاء وفحص الامتلاء.", qa: [{ q: "Complexity of bookSeat?", a: "O(1) direct indexing into seats[r][c]." }, { q: "When hall is full?", a: "hasAvailableSeat() returns false, routing user to WaitlistQueue." }] },
+      { name: "10. Amr", file: "SampleData.h → .cpp", ds: "20+ Sample Records", script: "I implemented SampleData::loadAllSampleData() preloading 20 movies, 4 halls, 12 schedules, Graph edges, and 6 tickets at startup.", arabic: "نفذت تحميل 20+ فيلم و4 قاعات و12 جدول و6 تذاكر تجريبية تلقائياً عند التشغيل.", qa: [{ q: "Why 20+ records?", a: "Rule 7 requires at least 20 sample records for demonstration." }, { q: "Where do movies go?", a: "SinglyLinkedList, AVLTree, and Graph." }] },
+      { name: "11. Abu Bakr", file: "CircularLinkedList.h → .cpp", ds: "Circular Linked List", script: "I implemented CircularLinkedList for repeating schedules (tail->next == head). Destructor breaks tail->next = nullptr before freeing nodes.", arabic: "نفذت Circular Linked List للجداول المتكررة مع فك الدائرة في الـ Destructor قبل الحذف.", qa: [{ q: "Why break tail->next in destructor?", a: "Without breaking the circle, deletion would infinite-loop." }, { q: "How does delete avoid infinite loops?", a: "Loops at most count iterations." }] }
+    ];
+    const tabsEl = document.getElementById("memberTabs"), panelEl = document.getElementById("detailPanel"), searchEl = document.getElementById("searchInput");
+    let activeIdx = 0;
+    function renderTabs() {
+      const q = searchEl.value.trim().toLowerCase();
+      tabsEl.innerHTML = "";
+      members.forEach((m, idx) => {
+        if (q && !`${m.name} ${m.ds} ${m.file}`.toLowerCase().includes(q)) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+        b.textContent = m.name;
+        b.addEventListener("click", () => { activeIdx = idx; renderTabs(); renderDetail(); });
+        tabsEl.appendChild(b);
+      });
+    }
+    function renderDetail() {
+      const m = members[activeIdx];
+      panelEl.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
+          <div><strong style="font-size:1.1rem;">${m.name}</strong><div style="font-size:12px;color:var(--accent);font-family:monospace;">${m.file}</div></div>
+          <span class="pill">${m.ds}</span>
+        </div>
+        <p style="margin-top:0;"><strong>60-Second Explanation:</strong> ${m.script}</p>
+        <div class="box" dir="rtl" style="margin-bottom:12px;"><strong>الشرح بالعربي:</strong> ${m.arabic}</div>
+        <div class="qa-grid">${m.qa.map(i => `<div class="box"><div style="color:var(--accent);font-weight:700;">Q: ${i.q}</div><div style="color:var(--muted);margin-top:4px;"><strong>A:</strong> ${i.a}</div></div>`).join("")}</div>
+      `;
+    }
+    searchEl.addEventListener("input", renderTabs);
+    renderTabs(); renderDetail();
+  </script>
+</body>
+</html>
