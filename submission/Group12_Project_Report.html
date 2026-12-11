@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group 12 — Data Structures Lab Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 20mm 18mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      font-size: 11pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .cover-page {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 3px double #0f172a;
+      padding: 24mm 18mm;
+      text-align: center;
+    }
+
+    .cover-uni {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #0369a1;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 14mm 0 4mm;
+      line-height: 1.25;
+    }
+
+    .cover-sub {
+      font-size: 14pt;
+      color: #475569;
+      margin-bottom: 10mm;
+    }
+
+    .cover-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 18px;
+      text-align: left;
+      font-size: 10.5pt;
+    }
+
+    .cover-box h3 {
+      margin: 0 0 8px;
+      color: #0369a1;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+    }
+
+    .team-cols {
+      columns: 2;
+      column-gap: 24px;
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    h1 {
+      font-size: 18pt;
+      color: #0369a1;
+      border-bottom: 2px solid #0369a1;
+      padding-bottom: 4px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      color: #0f172a;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      color: #1e40af;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    p { margin: 6px 0 10px; text-align: justify; }
+
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5pt;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 9.5pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .callout {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    figure {
+      margin: 12px 0 16px;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    figure img {
+      max-width: 100%;
+      max-height: 112mm;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    figcaption {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER PAGE -->
+  <section class="cover-page">
+    <div>
+      <div class="cover-uni">Al-Azhar University — Data Science Program</div>
+      <div>Data Structures Lab Project</div>
+    </div>
+
+    <div>
+      <div class="cover-title">Cinema and Event Ticket Booking System</div>
+      <div class="cover-sub">Group 12 — Manual C++ Data Structures Implementation</div>
+      <div class="callout" style="text-align: left; max-width: 85%; margin: 0 auto;">
+        <strong>Technical Compliance:</strong> Built in standard C++17 using custom <code>struct</code>s, dynamic memory (<code>new</code>/<code>delete</code>), and manual implementations of Linked Lists (Singly, Doubly, Circular), Stack, Queue, AVL Tree, Hash Table, and Adjacency-List Graph—with zero STL container replacements.
+      </div>
+    </div>
+
+    <div class="cover-box">
+      <h3>Group 12 Members (11 Students)</h3>
+      <ol class="team-cols">
+        <li><strong>Kareem (Leader)</strong> — Graph &amp; Integration</li>
+        <li><strong>Ali Ebrahim DS</strong> — AVL Tree &amp; Hash Table</li>
+        <li><strong>Ziad Shouq DS</strong> — Singly Linked List</li>
+        <li><strong>Ziad Hosny</strong> — Doubly Linked List</li>
+        <li><strong>Abdullah Mousa</strong> — Booking Stack (Undo)</li>
+        <li><strong>Mohamed Al-Halisi</strong> — Waitlist Queue</li>
+        <li><strong>Ahmed Sameh</strong> — Input Validation</li>
+        <li><strong>Abdullah</strong> — Linear Search &amp; Sort / Binary Search</li>
+        <li><strong>Saif Ebrahim</strong> — 2D Hall Seat Matrix</li>
+        <li><strong>Amr</strong> — Sample Data (20+ Records)</li>
+        <li><strong>Abu Bakr</strong> — Circular Linked List</li>
+      </ol>
+      <p style="margin: 10px 0 0; text-align: right;"><strong>Submission Date:</strong> December 2026</p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: INTRODUCTION & OBJECTIVES -->
+  <section class="page-break">
+    <h1>1. Project Introduction and Objectives</h1>
+    <p>
+      Modern entertainment venues and multiplex cinemas process hundreds of concurrent movies, auditorium halls, showtime schedules, seat maps, ticket reservations, cancellations, and sold-out waiting lists. Managing these interconnected records efficiently requires selecting the right data structures for each specific operation rather than forcing a single generic container to handle every task.
+    </p>
+    <p>
+      The goal of the <strong>Cinema and Event Ticket Booking System (Group 12)</strong> is to design and implement a modular, menu-driven C++ console application that demonstrates practical mastery of core data structures taught in the course. Per the strict academic guidelines, no C++ Standard Template Library (STL) containers (<code>vector</code>, <code>list</code>, <code>stack</code>, <code>queue</code>, <code>map</code>, <code>set</code>, or <code>unordered_map</code>) are used to replace the required implementations. Every node, pointer link, rotation, hash bucket, and adjacency list is constructed manually with deterministic memory cleanup.
+    </p>
+
+    <h2>1.1 Core Project Objectives</h2>
+    <ul>
+      <li><strong>Manual Data Structure Engineering:</strong> Implement Singly, Doubly, and Circular Linked Lists, a Stack, a Queue, a self-balancing AVL Tree, a Hash Table with Separate Chaining, and an Adjacency-List Graph as separate C++ classes/modules (<code>include/*.h</code> and <code>src/*.cpp</code>).</li>
+      <li><strong>Dynamic Memory Safety:</strong> Use <code>struct</code> entities connected via raw pointers with proper constructors and destructors (<code>new</code> / <code>delete</code>) to prevent memory leaks.</li>
+      <li><strong>Algorithmic Efficiency:</strong> Implement Linear Search, Insertion Sort, and Binary Search manually, and analyze the Big-O time complexity of implemented operations.</li>
+      <li><strong>Robust User Experience:</strong> Provide a crash-free 15-option interactive menu preloaded with <strong>20+ sample movie records</strong>, 4 halls, 12 schedules, and sample tickets, with strict input validation and empty-structure guards.</li>
+    </ul>
+
+    <h1>2. Problem Description</h1>
+    <p>
+      A cinema booking desk must solve several distinct operational challenges simultaneously:
+    </p>
+    <ol>
+      <li><strong>Catalog Management:</strong> Movies are continuously added or removed without a fixed upper limit, while users need both alphabetical title lookup and instant ID-based lookup.</li>
+      <li><strong>Showtime Navigation:</strong> Customers browse upcoming schedules forward and backward, while daily/weekly repeating schedules loop cyclically.</li>
+      <li><strong>Seat Allocation &amp; Sold-Out Handling:</strong> Each hall has a grid of seats (rows and columns). When a hall reaches full capacity, incoming customers must be queued fairly in First-In, First-Out (FIFO) order.</li>
+      <li><strong>Instant Ticket Verification &amp; Undo:</strong> Staff need O(1) ticket lookup at the gate and an immediate Undo mechanism for accidental bookings.</li>
+      <li><strong>Relational Mapping:</strong> Management needs to inspect which movies are screened in which halls and at which showtimes.</li>
+    </ol>
+
+    <h2>2.1 Core Entities (<code>include/Entities.h</code>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Struct</th>
+          <th>Key Fields</th>
+          <th>Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Movie</code></td>
+          <td><code>id</code>, <code>title</code>, <code>genre</code>, <code>durationMinutes</code>, <code>rating</code></td>
+          <td>Stores movie metadata in SLL, AVL Tree, and Sort/Search arrays.</td>
+        </tr>
+        <tr>
+          <td><code>Hall</code></td>
+          <td><code>hallId</code>, <code>name</code>, <code>seats[5][6]</code></td>
+          <td>2D matrix tracking available (<code>0</code>) and booked (<code>1</code>) seats.</td>
+        </tr>
+        <tr>
+          <td><code>Schedule</code></td>
+          <td><code>scheduleId</code>, <code>movieId</code>, <code>hallId</code>, <code>showTime</code>, <code>date</code>, <code>ticketPrice</code></td>
+          <td>Links a movie and hall to a specific date, time, and price.</td>
+        </tr>
+        <tr>
+          <td><code>Ticket</code></td>
+          <td><code>ticketId</code>, <code>scheduleId</code>, <code>movieId</code>, <code>hallId</code>, <code>customerName</code>, <code>seatRow</code>, <code>seatCol</code></td>
+          <td>Issued upon booking; indexed in the Hash Table and pushed to Stack.</td>
+        </tr>
+        <tr>
+          <td><code>BookingAction</code></td>
+          <td><code>actionType</code>, <code>ticket</code></td>
+          <td>Stored in <code>BookingStack</code> for history and Undo operations.</td>
+        </tr>
+        <tr>
+          <td><code>WaitlistEntry</code></td>
+          <td><code>scheduleId</code>, <code>customerName</code>, <code>phone</code></td>
+          <td>Stored in <code>WaitlistQueue</code> when a hall is sold out.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 3: SYSTEM FUNCTIONALITIES -->
+  <section class="page-break">
+    <h1>3. System Functionalities</h1>
+    <p>
+      The entry point (<code>src/main.cpp</code>) preloads 20 movies, 4 halls (IMAX, VIP, Standard, 3D), 12 schedules, and 6 initial tickets via <code>SampleData::loadAllSampleData()</code>, then presents a validated 15-option menu loop:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Menu #</th>
+          <th>Functionality</th>
+          <th>Data Structures / Modules Involved</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Add Movie</td><td><code>SinglyLinkedList</code>, <code>AVLTree</code>, <code>Graph</code></td></tr>
+        <tr><td>2</td><td>Delete Movie by ID</td><td><code>SinglyLinkedList</code></td></tr>
+        <tr><td>3</td><td>Display All Movies (Catalog &amp; Sorted)</td><td><code>SinglyLinkedList</code>, <code>AVLTree</code> (In-Order)</td></tr>
+        <tr><td>4</td><td>Search Movie by Title</td><td><code>SinglyLinkedList::toArray</code> + Linear Search</td></tr>
+        <tr><td>5</td><td>Search Movie by ID</td><td><code>AVLTree::search</code> + Insertion Sort + Binary Search</td></tr>
+        <tr><td>6</td><td>Sort Movies by ID</td><td><code>SearchSort::sortMoviesById</code> (Insertion Sort)</td></tr>
+        <tr><td>7</td><td>View Movie Schedules Forward &amp; Backward</td><td><code>DoublyLinkedList</code></td></tr>
+        <tr><td>8</td><td>View Repeating Schedules Cycle</td><td><code>CircularLinkedList</code></td></tr>
+        <tr><td>9</td><td>View Hall Seat Map</td><td><code>Hall::displaySeats</code> (2D Array)</td></tr>
+        <tr><td>10</td><td>Reserve Ticket (or Join Waitlist)</td><td><code>Hall</code>, <code>HashTable</code>, <code>BookingStack</code>, <code>WaitlistQueue</code></td></tr>
+        <tr><td>11</td><td>Cancel / Undo Last Booking</td><td><code>BookingStack::pop</code>, <code>Hall::cancelSeat</code>, <code>HashTable</code>, <code>WaitlistQueue</code></td></tr>
+        <tr><td>12</td><td>Lookup Ticket by ID</td><td><code>HashTable::searchTicket</code></td></tr>
+        <tr><td>13</td><td>View Waiting List</td><td><code>WaitlistQueue::display</code></td></tr>
+        <tr><td>14</td><td>View Recent Booking History</td><td><code>BookingStack::displayHistory</code></td></tr>
+        <tr><td>15</td><td>View Movie–Hall–Schedule Relationships</td><td><code>Graph::displayGraph</code> (Adjacency List)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Crash-Free Input &amp; Empty-State Protection:</strong> All numeric and string inputs pass through <code>InputUtils</code> (<code>readInt</code>, <code>readDouble</code>, <code>readNonEmptyString</code>), which clears invalid <code>std::cin</code> error flags and rejects out-of-range numbers. Every display, pop, dequeue, and delete checks <code>isEmpty()</code> before dereferencing pointers.
+    </div>
+  </section>
+
+  <!-- PAGE 4-5: DATA STRUCTURES USED AND WHY -->
+  <section class="page-break">
+    <h1>4. Data Structures Used and Justification</h1>
+    <p>
+      Each data structure in Group 12 was selected to match the exact access pattern of its corresponding cinema operation:
+    </p>
+
+    <h2>4.1 Singly Linked List (<code>SinglyLinkedList</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Dynamic catalog of <code>Movie</code> records.<br>
+      <strong>Why appropriate:</strong> Movies are added and deleted dynamically without knowing the total count ahead of time. A Singly Linked List avoids fixed-capacity limits and memory reallocation overhead, while allowing sequential traversal and exporting to a temporary array for sorting/searching.
+    </p>
+
+    <h2>4.2 Doubly Linked List (<code>DoublyLinkedList</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Showtime <code>Schedule</code> records.<br>
+      <strong>Why appropriate:</strong> Users and cinema staff frequently browse schedules chronologically forward (<code>head</code> → <code>tail</code>) and backward (<code>tail</code> → <code>head</code>) using <code>next</code> and <code>prev</code> pointers. Deletion by <code>scheduleId</code> is clean once the node is located.
+    </p>
+
+    <h2>4.3 Circular Linked List (<code>CircularLinkedList</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Repeating daily/weekly movie schedules.<br>
+      <strong>Why appropriate:</strong> Cinema showtimes repeat across days. Connecting <code>tail->next = head</code> enables seamless multi-round cyclic traversal (<code>displayCycle(rounds)</code>). The destructor explicitly breaks the cycle (<code>tail->next = nullptr</code>) before freeing memory.
+    </p>
+
+    <h2>4.4 Stack — LIFO (<code>BookingStack</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Recent booking operations and Undo functionality.<br>
+      <strong>Why appropriate:</strong> Undoing the most recent reservation naturally follows Last-In, First-Out (LIFO) order. Pushing and popping <code>BookingAction</code> nodes at <code>topNode</code> runs in constant O(1) time.
+    </p>
+
+    <h2>4.5 Queue — FIFO (<code>WaitlistQueue</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Customer waiting list for sold-out shows.<br>
+      <strong>Why appropriate:</strong> Fairness requires First-In, First-Out (FIFO) service: the first customer who joins the waitlist is the first notified when a ticket is cancelled/undone. Maintaining <code>frontNode</code> and <code>rearNode</code> pointers ensures O(1) <code>enqueue</code> and <code>dequeue</code>.
+    </p>
+  </section>
+
+  <section class="page-break">
+    <h2>4.6 AVL Tree (<code>AVLTree</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Indexing <code>Movie</code> records by <code>id</code>.<br>
+      <strong>Why appropriate:</strong> Unlike an unbalanced BST—which degrades to O(n) when movies are inserted in sorted ID order (101, 102, ..., 120)—an AVL Tree performs LL, RR, LR, and RL rotations after insertion so the balance factor stays within {-1, 0, 1}. This guarantees O(log n) search and sorted in-order output.
+    </p>
+
+    <h2>4.7 Hash Table (<code>HashTable</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Fast <code>Ticket</code> lookup by <code>ticketId</code>.<br>
+      <strong>Why appropriate:</strong> At the cinema entrance, ticket verification must be near-instantaneous. Using a prime bucket count (<code>TABLE_SIZE = 31</code>) with modulo hashing (<code>ticketId % 31</code>) and Separate Chaining handles collisions cleanly while achieving O(1) average-case insertion, search, and removal.
+    </p>
+
+    <h2>4.8 Graph — Adjacency List (<code>Graph</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Relationships between Movies, Halls, and Schedules.<br>
+      <strong>Why appropriate:</strong> Relationships in a cinema are sparse many-to-many connections (a movie screens in specific halls at specific times). An Adjacency List (array of <code>GraphVertex</code> headers pointing to custom <code>AdjNode*</code> chains) uses far less memory than an N &times; N adjacency matrix and lets us inspect all connections for any entity directly.
+    </p>
+
+    <h2>4.9 2D Array (<code>Hall::seats[5][6]</code>)</h2>
+    <p>
+      <strong>Used for:</strong> Physical hall seat grid.<br>
+      <strong>Why appropriate:</strong> Cinema seats form a fixed rectangular matrix of rows and columns, giving O(1) direct indexing via <code>seats[r][c]</code> for booking, cancellation, and visual layout printing.
+    </p>
+  </section>
+
+  <!-- PAGE 6: ALGORITHMS & TIME COMPLEXITY -->
+  <section class="page-break">
+    <h1>5. Algorithms Used</h1>
+    <ul>
+      <li><strong>Linear Search (<code>SearchSort::linearSearchByTitle</code>):</strong> Scans the dynamic <code>Movie*</code> array sequentially from index <code>0</code> to <code>count - 1</code> to match <code>title</code>, returning the index or <code>-1</code>. Suitable because movies are not sorted alphabetically by title.</li>
+      <li><strong>Insertion Sort (<code>SearchSort::sortMoviesById</code>):</strong> Sorts a dynamic array of <code>Movie</code> structs in ascending order of <code>Movie::id</code> by shifting larger elements right and inserting each key into its sorted prefix.</li>
+      <li><strong>Binary Search (<code>SearchSort::binarySearchById</code>):</strong> Operates on the sorted <code>Movie*</code> array using <code>left</code>, <code>right</code>, and <code>mid = left + (right - left) / 2</code> to locate a target ID without integer overflow.</li>
+      <li><strong>AVL Balancing Rotations:</strong> Single rotations (<code>leftRotate</code>, <code>rightRotate</code>) and double rotations (LR, RL) preserve O(log n) height after every insertion.</li>
+    </ul>
+
+    <h1>6. Time Complexity Analysis</h1>
+    <p>
+      The table below analyzes six implemented operations based directly on our actual C++ source code (where n is the number of movies/tickets/nodes):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Implementation</th>
+          <th>Time Complexity</th>
+          <th>Explanation Based on Actual Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Search Movie by ID (AVL)</td>
+          <td><code>AVLTree::searchNode</code></td>
+          <td><strong>O(log n)</strong></td>
+          <td>Self-balancing rotations keep height h = O(log n); each recursive step discards half the subtree.</td>
+        </tr>
+        <tr>
+          <td>Lookup Ticket by ID</td>
+          <td><code>HashTable::searchTicket</code></td>
+          <td><strong>O(1) avg</strong> / O(n) worst</td>
+          <td><code>ticketId % 31</code> indexes directly into <code>buckets[index]</code>; traverses a short <code>HashNode*</code> chain only on collisions.</td>
+        </tr>
+        <tr>
+          <td>Search Movie by Title</td>
+          <td><code>SearchSort::linearSearchByTitle</code></td>
+          <td><strong>O(n)</strong></td>
+          <td>Single <code>for</code> loop compares <code>movies[i].title == title</code> across up to n elements.</td>
+        </tr>
+        <tr>
+          <td>Sort Movies by ID</td>
+          <td><code>SearchSort::sortMoviesById</code></td>
+          <td><strong>O(n<sup>2</sup>)</strong> worst / O(n) best</td>
+          <td>Insertion Sort outer loop runs n-1 times; inner <code>while</code> shifts up to i elements if reverse-sorted.</td>
+        </tr>
+        <tr>
+          <td>Binary Search by ID</td>
+          <td><code>SearchSort::binarySearchById</code></td>
+          <td><strong>O(log n)</strong></td>
+          <td><code>while (left &lt;= right)</code> halves the search interval on every comparison.</td>
+        </tr>
+        <tr>
+          <td>Book Undo / Waitlist</td>
+          <td><code>BookingStack::push/pop</code>, <code>WaitlistQueue::enqueue/dequeue</code></td>
+          <td><strong>O(1)</strong></td>
+          <td>Direct pointer updates at <code>topNode</code> (Stack) or <code>frontNode</code>/<code>rearNode</code> (Queue) with no traversal.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGE 7: TEAM ORGANIZATION -->
+  <section class="page-break">
+    <h1>7. Team Organization &amp; Responsibility Table</h1>
+    <p>
+      Work was distributed fairly across all 11 members of Group 12 based on an initial skills poll, ensuring every member owns a distinct C++ module and understands the entire integrated system:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Member Name</th>
+          <th>Code Module (<code>.cpp</code>)</th>
+          <th>Documentation &amp; Deliverables</th>
+          <th>Individual Assessment Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Kareem (Leader)</strong></td><td><code>Graph.cpp</code> + <code>main.cpp</code></td><td>Integration, Complexity Review</td><td>Adjacency-List Graph &amp; Architecture</td></tr>
+        <tr><td>2</td><td><strong>Ali Ebrahim DS</strong></td><td><code>AVLTree.cpp</code> + <code>HashTable.cpp</code></td><td>Technical Code Review</td><td>AVL Rotations &amp; Hash Table Chaining</td></tr>
+        <tr><td>3</td><td><strong>Ziad Shouq DS</strong></td><td><code>SinglyLinkedList.cpp</code></td><td>Report: Linked Lists</td><td>Singly Linked List Operations</td></tr>
+        <tr><td>4</td><td><strong>Ziad Hosny</strong></td><td><code>DoublyLinkedList.cpp</code></td><td>Report: Algorithms &amp; Complexity</td><td>Doubly Linked List &amp; Binary Search</td></tr>
+        <tr><td>5</td><td><strong>Abdullah Mousa</strong></td><td><code>Stack.cpp</code></td><td>Report: Functionalities &amp; Screenshots</td><td>LIFO Stack &amp; Undo Flow</td></tr>
+        <tr><td>6</td><td><strong>Mohamed Al-Halisi</strong></td><td><code>Queue.cpp</code></td><td>Report: Intro &amp; Problem Description</td><td>FIFO Queue Waitlist</td></tr>
+        <tr><td>7</td><td><strong>Ahmed Sameh</strong></td><td><code>InputUtils.cpp</code></td><td>Presentation Slides (Part 1)</td><td>Input Validation &amp; Menu Safety</td></tr>
+        <tr><td>8</td><td><strong>Abdullah</strong></td><td><code>SearchSort.cpp</code></td><td>Presentation Slides (Part 2)</td><td>Linear Search, Insertion Sort, Binary Search</td></tr>
+        <tr><td>9</td><td><strong>Saif Ebrahim</strong></td><td><code>Entities.cpp</code></td><td>Report Formatting &amp; Team Table</td><td>2D Seat Matrix &amp; <code>struct Hall</code></td></tr>
+        <tr><td>10</td><td><strong>Amr</strong></td><td><code>SampleData.cpp</code></td><td>4-Min Demo Video Recording</td><td>Structs &amp; 20+ Sample Records</td></tr>
+        <tr><td>11</td><td><strong>Abu Bakr</strong></td><td><code>CircularLinkedList.cpp</code></td><td>Testing Checklist &amp; Voiceover</td><td>Circular LL &amp; Dynamic Memory Cleanup</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PAGES 8-10: TESTING AND SCREENSHOTS -->
+  <section class="page-break">
+    <h1>8. Testing and Screenshots</h1>
+    <p>
+      The integrated project was compiled using Microsoft Visual C++ (<code>cl /EHsc /std:c++17 /W3</code>) with zero errors and tested across all 15 menu options, invalid inputs, and edge cases.
+    </p>
+
+    <figure>
+      <img src="../screenshots/01_movies_sll_avl.png" alt="Option 3 output showing 20 preloaded movies in Singly Linked List and AVL Tree">
+      <figcaption>Figure 1: Preloaded 20 sample movies displayed via Singly Linked List and AVL Tree In-Order traversal (Option 3).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../screenshots/02_search_sort.png" alt="Options 4, 5, 6 output showing Linear Search, AVL Search, Binary Search, and Insertion Sort">
+      <figcaption>Figure 2: Linear Search by title, AVL Tree &amp; Binary Search by ID, and Insertion Sort (Options 4, 5, and 6).</figcaption>
+    </figure>
+  </section>
+
+  <section class="page-break">
+    <figure>
+      <img src="../screenshots/03_schedules_dll_cll.png" alt="Options 7 and 8 output showing Doubly Linked List forward/backward and Circular Linked List cycles">
+      <figcaption>Figure 3: Schedule browsing forward/backward (DLL) and 2-round repeating cycle (Circular LL) (Options 7 and 8).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../screenshots/04_seats_booking_hash.png" alt="Options 9, 10, 12 output showing 2D Hall seat map, ticket booking, and Hash Table lookup">
+      <figcaption>Figure 4: 2D Hall Seat Map, Ticket Reservation, and O(1) Hash Table Ticket Lookup (Options 9, 10, and 12).</figcaption>
+    </figure>
+  </section>
+
+  <section class="page-break">
+    <figure>
+      <img src="../screenshots/05_stack_undo_graph.png" alt="Options 14, 11, 15 output showing Stack history, Undo, and Graph adjacency list">
+      <figcaption>Figure 5: Stack Booking History, Undo Last Booking, and Cinema Relationship Graph (Options 14, 11, and 15).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../screenshots/06_invalid_input.png" alt="Invalid input handling test showing non-numeric and out-of-range rejection">
+      <figcaption>Figure 6: Crash-free handling of invalid text input ("abc"), out-of-range menu choices ("99"), and missing ticket IDs.</figcaption>
+    </figure>
+  </section>
+
+</body>
+</html>

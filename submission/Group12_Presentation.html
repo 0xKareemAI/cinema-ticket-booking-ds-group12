@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group 12 — Cinema Ticket Booking System Presentation</title>
+  <style>
+    @page { size: 1280px 720px; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .no-print button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 24px auto;
+      background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 52px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .tag {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 50px; margin: 16px 0; line-height: 1.18; }
+    h2 { font-size: 34px; margin: 8px 0 22px; color: #f8fafc; border-bottom: 2px solid #38bdf8; padding-bottom: 8px; }
+    h3 { font-size: 20px; margin: 0 0 8px; color: #38bdf8; }
+    p, li { font-size: 18px; line-height: 1.55; color: #cbd5e1; }
+    code {
+      font-family: Consolas, monospace;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 0.92em;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 17px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid #334155; text-align: left; }
+    th { color: #38bdf8; background: rgba(15, 23, 42, 0.85); }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
+      padding-top: 14px;
+    }
+    @media print {
+      body { background: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none; }
+      .slide {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <strong>Group 12 — Presentation (10 Slides)</strong>
+    <button type="button" onclick="window.print()">Save / Print as PDF</button>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <section class="slide">
+    <div class="tag">Al-Azhar University — Data Science | Data Structures Lab</div>
+    <div>
+      <h1>Cinema &amp; Event Ticket Booking System</h1>
+      <p style="font-size: 22px; max-width: 820px;">
+        A modular, menu-driven C++ application built manually with custom pointer-based Data Structures and zero STL container replacements.
+      </p>
+    </div>
+    <div class="grid-4">
+      <div class="box"><h3>Group</h3><p>Group 12 (11 Members)</p></div>
+      <div class="box"><h3>Leader</h3><p>Kareem</p></div>
+      <div class="box"><h3>Structures</h3><p>8 DS + Search/Sort</p></div>
+      <div class="box"><h3>Sample Data</h3><p>20+ Movies Preloaded</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 02 / 10</div>
+      <h2>Problem Statement &amp; Mandatory Rules</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Real-World Requirements</h3>
+          <ul>
+            <li>Dynamic movie catalog management (add, delete, search, sort).</li>
+            <li>2D hall seat map preventing double-bookings.</li>
+            <li>Fair FIFO waiting list for sold-out shows.</li>
+            <li>Instant O(1) ticket lookup &amp; LIFO Undo support.</li>
+            <li>Relational mapping between Movies, Halls &amp; Schedules.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Academic Compliance</h3>
+          <ul>
+            <li><strong>No STL Containers:</strong> No <code>vector</code>, <code>list</code>, <code>stack</code>, <code>queue</code>, <code>map</code>, or <code>unordered_map</code>.</li>
+            <li><strong>Manual Memory:</strong> Custom destructors freeing all <code>new</code> nodes.</li>
+            <li><strong>Crash-Free Input:</strong> Validated via <code>InputUtils</code>.</li>
+            <li><strong>Preloaded Data:</strong> 20 movies, 4 halls, 12 schedules, 6 tickets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Group 12 — Cinema Ticket Booking System</span><span>Slide 2</span></div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 03 / 10</div>
+      <h2>System Architecture &amp; Core Structs</h2>
+      <div class="grid-3">
+        <div class="box"><h3>struct Movie</h3><p><code>id</code>, <code>title</code>, <code>genre</code>, <code>durationMinutes</code>, <code>rating</code>. Stored in SLL &amp; AVL Tree.</p></div>
+        <div class="box"><h3>struct Hall</h3><p><code>hallId</code>, <code>name</code>, <code>seats[5][6]</code> 2D matrix (0 = Available, 1 = Booked).</p></div>
+        <div class="box"><h3>struct Schedule</h3><p><code>scheduleId</code>, <code>movieId</code>, <code>hallId</code>, <code>showTime</code>, <code>date</code>, <code>ticketPrice</code>.</p></div>
+        <div class="box"><h3>struct Ticket</h3><p><code>ticketId</code>, <code>scheduleId</code>, <code>movieId</code>, <code>hallId</code>, <code>customerName</code>, seat coords.</p></div>
+        <div class="box"><h3>struct BookingAction</h3><p><code>actionType</code> + <code>Ticket</code> pushed onto <code>BookingStack</code> for Undo.</p></div>
+        <div class="box"><h3>struct WaitlistEntry</h3><p><code>scheduleId</code>, <code>customerName</code>, <code>phone</code> enqueued in <code>WaitlistQueue</code>.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>Defined in include/Entities.h</span><span>Slide 3</span></div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 04 / 10</div>
+      <h2>Linked List Variations (SLL, DLL, Circular LL)</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Singly Linked List</h3>
+          <p><strong>Owner:</strong> Ziad Shouq DS</p>
+          <p>Stores dynamic <code>Movie</code> catalog with insert, delete by ID, search by ID/title, display, and <code>toArray()</code> export.</p>
+        </div>
+        <div class="box">
+          <h3>Doubly Linked List</h3>
+          <p><strong>Owner:</strong> Ziad Hosny</p>
+          <p>Stores <code>Schedule</code> records with <code>prev</code> and <code>next</code> pointers for forward and backward showtime traversal.</p>
+        </div>
+        <div class="box">
+          <h3>Circular Linked List</h3>
+          <p><strong>Owner:</strong> Abu Bakr</p>
+          <p>Represents repeating daily schedules (<code>tail->next = head</code>). Destructor breaks the loop before deleting nodes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>3 Manual Linked List Variations</span><span>Slide 4</span></div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 05 / 10</div>
+      <h2>Stack (LIFO) &amp; Queue (FIFO)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>BookingStack (LIFO) — Abdullah Mousa</h3>
+          <ul>
+            <li>Tracks recent bookings at <code>topNode</code> in O(1).</li>
+            <li><code>push()</code> saves every reservation.</li>
+            <li><code>pop()</code> powers Undo: cancels the seat in <code>Hall</code> and removes the ticket from <code>HashTable</code>.</li>
+            <li><code>displayHistory()</code> prints recent actions top-down.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>WaitlistQueue (FIFO) — Mohamed Al-Halisi</h3>
+          <ul>
+            <li>Maintains <code>frontNode</code> and <code>rearNode</code> in O(1).</li>
+            <li><code>enqueue()</code> automatically queues customers when a hall is sold out.</li>
+            <li><code>dequeue()</code> notifies the first waiting customer when a seat frees up.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Pointer-based Stack &amp; Queue</span><span>Slide 5</span></div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 06 / 10</div>
+      <h2>AVL Tree: Balanced Movie Indexing (Ali Ebrahim DS)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Why AVL Over Plain BST?</h3>
+          <p>Preloaded Movie IDs (101–120) are inserted sequentially. A standard BST would degrade into a skewed O(n) list. AVL rotations keep the tree balanced at O(log n).</p>
+          <ul>
+            <li><strong>LL:</strong> <code>rightRotate(node)</code></li>
+            <li><strong>RR:</strong> <code>leftRotate(node)</code></li>
+            <li><strong>LR / RL:</strong> Double rotations</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Complexity &amp; Memory</h3>
+          <ul>
+            <li><code>insert()</code>: <strong>O(log n)</strong></li>
+            <li><code>search(movieId)</code>: <strong>O(log n)</strong></li>
+            <li><code>displayInOrder()</code>: <strong>O(n)</strong> sorted output</li>
+            <li><code>~AVLTree()</code>: Post-order <code>destroyTree(root)</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>include/AVLTree.h &amp; src/AVLTree.cpp</span><span>Slide 6</span></div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 07 / 10</div>
+      <h2>Hash Table: O(1) Ticket Lookup (Ali Ebrahim DS)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Implementation Design</h3>
+          <ul>
+            <li>Prime table size: <code>TABLE_SIZE = 31</code>.</li>
+            <li>Hash function: <code>ticketId % 31</code>.</li>
+            <li>Collision resolution: <strong>Separate Chaining</strong> with <code>HashNode*</code> linked lists in each bucket.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Ticket Operations</h3>
+          <ul>
+            <li><code>insertTicket()</code> — O(1) average</li>
+            <li><code>searchTicket(id)</code> — O(1) average verification</li>
+            <li><code>removeTicket(id)</code> — O(1) average on Undo</li>
+            <li>Destructor clears all 31 chains safely.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>include/HashTable.h &amp; src/HashTable.cpp</span><span>Slide 7</span></div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 08 / 10</div>
+      <h2>Graph: Movie–Hall–Schedule Network (Kareem)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Adjacency List Representation</h3>
+          <p>Stores vertices (<code>MOVIE</code>, <code>HALL</code>, <code>SCHEDULE</code>) with custom linked <code>AdjNode*</code> edge lists:</p>
+          <ul>
+            <li><code>MOVIE</code> —[<code>SCREENED_IN</code>]→ <code>HALL</code></li>
+            <li><code>MOVIE</code> —[<code>HAS_SCHEDULE</code>]→ <code>SCHEDULE</code></li>
+            <li><code>HALL</code> —[<code>HOSTS_SHOW</code>]→ <code>SCHEDULE</code></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Why Adjacency List?</h3>
+          <p>Cinema relationships are sparse; an adjacency list avoids wasting O(V²) matrix space and lists all connections for a movie or hall directly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>include/Graph.h &amp; src/Graph.cpp</span><span>Slide 8</span></div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 09 / 10</div>
+      <h2>Searching, Sorting &amp; Time Complexity</h2>
+      <table>
+        <thead>
+          <tr><th>Operation</th><th>Data Structure / Algorithm</th><th>Time Complexity</th><th>Justification</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Search Movie by ID</td><td>AVL Tree</td><td><strong>O(log n)</strong></td><td>Balanced binary height via rotations</td></tr>
+          <tr><td>Lookup Ticket by ID</td><td>Hash Table (Chaining)</td><td><strong>O(1) avg</strong></td><td>Direct bucket modulo indexing</td></tr>
+          <tr><td>Search Movie by Title</td><td>Linear Search</td><td><strong>O(n)</strong></td><td>Sequential scan over unsorted titles</td></tr>
+          <tr><td>Sort Movies by ID</td><td>Insertion Sort</td><td><strong>O(n²)</strong></td><td>Nested comparison/shift loops</td></tr>
+          <tr><td>Binary Search by ID</td><td>Binary Search</td><td><strong>O(log n)</strong></td><td>Halves sorted array range per step</td></tr>
+          <tr><td>Undo / Waitlist</td><td>Stack / Queue</td><td><strong>O(1)</strong></td><td>Constant-time pointer updates</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>Search &amp; Sort implemented in src/SearchSort.cpp</span><span>Slide 9</span></div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div>
+      <div class="tag">Slide 10 / 10</div>
+      <h2>Team Responsibility &amp; Summary</h2>
+      <div class="grid-3">
+        <div class="box"><p><strong>1. Kareem:</strong> Graph &amp; main.cpp<br><strong>2. Ali Ebrahim:</strong> AVL &amp; Hash Table<br><strong>3. Ziad Shouq:</strong> Singly LL<br><strong>4. Ziad Hosny:</strong> Doubly LL</p></div>
+        <div class="box"><p><strong>5. Abdullah Mousa:</strong> Stack<br><strong>6. Mohamed Al-Halisi:</strong> Queue<br><strong>7. Ahmed Sameh:</strong> InputUtils<br><strong>8. Abdullah:</strong> Search &amp; Sort</p></div>
+        <div class="box"><p><strong>9. Saif Ebrahim:</strong> 2D Seat Map<br><strong>10. Amr:</strong> 20+ Sample Data<br><strong>11. Abu Bakr:</strong> Circular LL</p></div>
+      </div>
+      <p style="margin-top: 22px; font-size: 20px;">
+        All 13 C++ modules compile with zero errors under MSVC C++17, satisfy all manual implementation rules, and pass full functional and invalid-input testing.
+      </p>
+    </div>
+    <div class="footer"><span>Al-Azhar University — Group 12</span><span>Thank You!</span></div>
+  </section>
+</body>
+</html>
